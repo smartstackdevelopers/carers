@@ -28,13 +28,28 @@ const HEADER_OFFSET = -76;
 export function scrollToId(id: string, immediate = false) {
   const el = document.getElementById(id);
   if (!el) return false;
-  if (lenis && !immediate) {
-    lenis.scrollTo(el, { offset: HEADER_OFFSET });
+  const top = el.getBoundingClientRect().top + window.scrollY + HEADER_OFFSET;
+  if (lenis) {
+    lenis.scrollTo(top, immediate ? { immediate: true, force: true } : {});
   } else {
-    const top = el.getBoundingClientRect().top + window.scrollY + HEADER_OFFSET;
     window.scrollTo({ top, behavior: 'instant' as ScrollBehavior });
   }
   return true;
+}
+
+/**
+ * Page changes: freeze smooth scrolling so leftover wheel / trackpad momentum from the
+ * previous page cannot carry the new page down, then jump straight to the top.
+ */
+export function holdScroll() {
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  lenis?.stop();
+}
+
+export function releaseScroll() {
+  if (!lenis) return;
+  lenis.resize();
+  lenis.start();
 }
 
 export function scrollToY(y: number) {
@@ -43,8 +58,8 @@ export function scrollToY(y: number) {
 }
 
 export function scrollToTop() {
-  if (lenis) lenis.scrollTo(0, { immediate: true });
-  else window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  lenis?.scrollTo(0, { immediate: true, force: true });
+  window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
 }
 
 export { gsap, ScrollTrigger };

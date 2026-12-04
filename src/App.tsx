@@ -1,28 +1,42 @@
-import { lazy, Suspense, useEffect } from 'react';
+import { lazy, Suspense, useEffect, useLayoutEffect } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { useMotion } from './motion';
-import { scrollToId, scrollToTop, startSmoothScroll, stopSmoothScroll, ScrollTrigger } from './scroll';
+import { holdScroll, releaseScroll, scrollToId, scrollToTop, startSmoothScroll, stopSmoothScroll, ScrollTrigger } from './scroll';
 import Home from './pages/Home';
 
 const RoleDetail = lazy(() => import('./pages/RoleDetail'));
 const Apply = lazy(() => import('./pages/Apply'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
+/**
+ * Every new page opens at the top (or at its #section when the link has one).
+ * Smooth scrolling is held briefly so momentum from the previous page is ignored.
+ */
 function ScrollManager() {
   const { pathname, hash } = useLocation();
-  useEffect(() => {
-    // Wait a frame so the new route has rendered.
+  useLayoutEffect(() => {
     const id = hash.replace('#', '');
-    const t = window.setTimeout(() => {
+    const place = () => {
       if (id && scrollToId(id, true)) return;
       scrollToTop();
-    }, 30);
-    const r = window.setTimeout(() => ScrollTrigger.refresh(), 400);
+    };
+    holdScroll();
+    place();
+    const raf = requestAnimationFrame(place);
+    const settle = window.setTimeout(place, 150);
+    const release = window.setTimeout(() => {
+      place();
+      releaseScroll();
+      ScrollTrigger.refresh();
+      if (id) scrollToId(id, true);
+    }, 450);
     return () => {
-      window.clearTimeout(t);
-      window.clearTimeout(r);
+      cancelAnimationFrame(raf);
+      window.clearTimeout(settle);
+      window.clearTimeout(release);
+      releaseScroll();
     };
   }, [pathname, hash]);
   return null;
