@@ -61,7 +61,7 @@ export function Hero() {
 
   const onSearch = (e: FormEvent) => {
     e.preventDefault();
-    navigate(q.trim() ? `/?q=${encodeURIComponent(q.trim())}#roles` : '/#roles');
+    navigate(q.trim() ? `/roles?q=${encodeURIComponent(q.trim())}` : '/roles');
   };
 
   return (

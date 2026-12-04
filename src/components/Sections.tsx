@@ -63,6 +63,45 @@ export function Stats() {
   );
 }
 
+/* ---------------- Explore (home page links to each page) ---------------- */
+
+const EXPLORE = [
+  { to: '/services', icon: 'heart', title: 'Our services', text: 'Personal care, dementia, live-in and nurse-led treatment at home.' },
+  { to: '/why-join-us', icon: 'users', title: 'Why join us', text: 'A supportive team, fair rotas and a day in the life of our carers.' },
+  { to: '/career-path', icon: 'stairs', title: 'Career path and training', text: 'Five funded levels, from Care Assistant to Care Manager.' },
+  { to: '/benefits', icon: 'gift', title: 'Benefits', text: 'Paid travel, free qualifications, holiday and wellbeing support.' },
+  { to: '/how-to-apply', icon: 'check', title: 'How to apply', text: 'Five simple steps from application to your first shift.' },
+  { to: '/faq', icon: 'search', title: 'Questions and answers', text: 'Experience, driving, DBS checks, training and pay explained.' },
+] as const;
+
+export function Explore() {
+  return (
+    <section className="section section--tint" aria-labelledby="explore-title">
+      <div className="site-container">
+        <div className="section-head">
+          <div>
+            <p className="eyebrow">Explore</p>
+            <h2 id="explore-title" className="h2">Everything you need to know <em>before you apply</em></h2>
+          </div>
+          <p className="lead">Take a closer look at the work we do, how we support our team and how to get started.</p>
+        </div>
+        <ul className="explore-grid">
+          {EXPLORE.map((e) => (
+            <li key={e.to} className="explore-card" data-reveal>
+              <span className="icon-badge"><Icon name={e.icon} /></span>
+              <h3>
+                <Link to={e.to} className="stretched">{e.title}</Link>
+              </h3>
+              <p>{e.text}</p>
+              <span className="explore-card__go" aria-hidden="true">Read more <Icon name="arrow" size={16} /></span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
 /* ---------------- Why work with us ---------------- */
 
 export function Why() {
@@ -149,12 +188,12 @@ export function Services() {
             {tab === 'treatment' ? (
               <>
                 <p>Are you a nurse or healthcare assistant? Join our home treatment team.</p>
-                <Link to="/?q=nurse#roles" className="btn btn--primary">See nursing roles <Icon name="arrow" size={18} /></Link>
+                <Link to="/roles?q=nurse" className="btn btn--primary">See nursing roles <Icon name="arrow" size={18} /></Link>
               </>
             ) : (
               <>
                 <p>No experience? We train you for every one of these services.</p>
-                <Link to="/?q=care#roles" className="btn btn--primary">See care roles <Icon name="arrow" size={18} /></Link>
+                <Link to="/roles?q=care" className="btn btn--primary">See care roles <Icon name="arrow" size={18} /></Link>
               </>
             )}
           </div>

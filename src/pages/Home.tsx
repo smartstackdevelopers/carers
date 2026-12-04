@@ -1,13 +1,12 @@
 import { useEffect, useRef } from 'react';
 import { Hero } from '../components/Hero';
-import { Journey } from '../components/Journey';
-import { Roles } from '../components/Roles';
-import { CareerPath } from '../components/CareerPath';
+import { FeaturedRoles } from '../components/Roles';
 import { ScrollStory } from '../components/ScrollStory';
-import { Benefits, Contact, CtaBand, Faq, HowToApply, Services, Stats, Testimonials, Training, Why } from '../components/Sections';
+import { CtaBand, Explore, Stats, Testimonials } from '../components/Sections';
 import { useReveal } from '../components/Reveal';
-import { CARE_TREATMENT_STORY, HOME_VISIT_STORY } from '../data/stories';
+import { HOME_VISIT_STORY } from '../data/stories';
 
+/** Home: an overview that links out to the separate pages (services, benefits, FAQ …). */
 export default function Home() {
   const ref = useRef<HTMLDivElement>(null);
   useReveal(ref);
@@ -19,18 +18,9 @@ export default function Home() {
       <Hero />
       <Stats />
       <ScrollStory story={HOME_VISIT_STORY} />
-      <Why />
-      <Services />
-      <ScrollStory story={CARE_TREATMENT_STORY} />
-      <Roles />
-      <Journey />
-      <CareerPath />
-      <Benefits />
-      <Training />
+      <FeaturedRoles />
+      <Explore />
       <Testimonials />
-      <HowToApply />
-      <Faq />
-      <Contact />
       <CtaBand />
     </div>
   );

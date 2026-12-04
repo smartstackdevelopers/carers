@@ -9,6 +9,15 @@ import Home from './pages/Home';
 const RoleDetail = lazy(() => import('./pages/RoleDetail'));
 const Apply = lazy(() => import('./pages/Apply'));
 const NotFound = lazy(() => import('./pages/NotFound'));
+const pages = () => import('./pages/SectionPages');
+const RolesPage = lazy(() => pages().then((m) => ({ default: m.RolesPage })));
+const ServicesPage = lazy(() => pages().then((m) => ({ default: m.ServicesPage })));
+const WhyPage = lazy(() => pages().then((m) => ({ default: m.WhyPage })));
+const CareerPage = lazy(() => pages().then((m) => ({ default: m.CareerPage })));
+const BenefitsPage = lazy(() => pages().then((m) => ({ default: m.BenefitsPage })));
+const HowToApplyPage = lazy(() => pages().then((m) => ({ default: m.HowToApplyPage })));
+const FaqPage = lazy(() => pages().then((m) => ({ default: m.FaqPage })));
+const ContactPage = lazy(() => pages().then((m) => ({ default: m.ContactPage })));
 
 /**
  * Every new page opens at the top (or at its #section when the link has one).
@@ -65,7 +74,15 @@ export default function App() {
         <Suspense fallback={<div className="page-loading" role="status">Loading…</div>}>
           <Routes>
             <Route path="/" element={<Home />} />
+            <Route path="/roles" element={<RolesPage />} />
             <Route path="/roles/:slug" element={<RoleDetail />} />
+            <Route path="/services" element={<ServicesPage />} />
+            <Route path="/why-join-us" element={<WhyPage />} />
+            <Route path="/career-path" element={<CareerPage />} />
+            <Route path="/benefits" element={<BenefitsPage />} />
+            <Route path="/how-to-apply" element={<HowToApplyPage />} />
+            <Route path="/faq" element={<FaqPage />} />
+            <Route path="/contact" element={<ContactPage />} />
             <Route path="/apply" element={<Apply />} />
             <Route path="/apply/:slug" element={<Apply />} />
             <Route path="*" element={<NotFound />} />

@@ -42,7 +42,7 @@ export default function RoleDetail() {
           <nav aria-label="Breadcrumb" className="crumbs">
             <ol>
               <li><Link to="/">Careers</Link></li>
-              <li><Link to="/#roles">Open roles</Link></li>
+              <li><Link to="/roles">Open roles</Link></li>
               <li aria-current="page">{role.title}</li>
             </ol>
           </nav>

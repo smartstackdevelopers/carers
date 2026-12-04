@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import { Logo } from './Logo';
-import { SectionLink } from './Header';
 import { COMPANY, SERVICES } from '../data/content';
 import { ROLES } from '../data/roles';
 
@@ -32,13 +31,15 @@ export function Footer() {
         <div>
           <h2 className="site-footer__title">Explore</h2>
           <ul>
-            <li><SectionLink id="services">Our services</SectionLink></li>
-            <li><SectionLink id="why">Why join us</SectionLink></li>
-            <li><SectionLink id="journey">A day in the life</SectionLink></li>
-            <li><SectionLink id="career">Career path</SectionLink></li>
-            <li><SectionLink id="benefits">Benefits</SectionLink></li>
-            <li><SectionLink id="training">Training</SectionLink></li>
-            <li><SectionLink id="faq">FAQ</SectionLink></li>
+            <li><Link to="/roles">Open roles</Link></li>
+            <li><Link to="/services">Our services</Link></li>
+            <li><Link to="/why-join-us">Why join us</Link></li>
+            <li><Link to="/why-join-us#journey">A day in the life</Link></li>
+            <li><Link to="/career-path">Career path and training</Link></li>
+            <li><Link to="/benefits">Benefits</Link></li>
+            <li><Link to="/how-to-apply">How to apply</Link></li>
+            <li><Link to="/faq">FAQ</Link></li>
+            <li><Link to="/contact">Contact</Link></li>
           </ul>
         </div>
         <div>

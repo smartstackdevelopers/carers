@@ -271,7 +271,7 @@ export default function Apply() {
             </ol>
             <p className="muted small">This is a frontend preview: no data has been sent anywhere yet.</p>
             <div className="btn-row btn-row--center">
-              <Link to="/#roles" className="btn btn--outline">Browse more roles</Link>
+              <Link to="/roles" className="btn btn--outline">Browse more roles</Link>
               <Link to="/" className="btn btn--primary">Back to careers home</Link>
             </div>
           </div>

@@ -32,6 +32,32 @@ export function RoleCard({ role }: { role: Role }) {
   );
 }
 
+/** Home page: the three newest roles, with a link to the full list. */
+export function FeaturedRoles() {
+  const latest = useMemo(() => [...ROLES].sort((a, b) => b.posted.localeCompare(a.posted)).slice(0, 3), []);
+  return (
+    <section id="roles" className="section" aria-labelledby="featured-title">
+      <div className="site-container">
+        <div className="section-head">
+          <div>
+            <p className="eyebrow">Open roles</p>
+            <h2 id="featured-title" className="h2">Latest roles, <em>ready for you</em></h2>
+          </div>
+          <p className="lead">A few of our newest vacancies. Search all {ROLES.length} roles by job title, town, type of work and experience.</p>
+        </div>
+        <div className="role-grid">
+          {latest.map((r) => <RoleCard key={r.slug} role={r} />)}
+        </div>
+        <div className="center section-foot">
+          <Link to="/roles" className="btn btn--primary btn--lg">
+            See all {ROLES.length} roles <Icon name="arrow" size={18} />
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function Roles() {
   const [params, setParams] = useSearchParams();
   const [q, setQ] = useState(params.get('q') ?? '');

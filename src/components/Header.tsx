@@ -1,19 +1,19 @@
 import { useEffect, useState, type MouseEvent, type ReactNode } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { Logo } from './Logo';
 import { Icon } from './Icon';
 import { useMotion } from '../motion';
 import { scrollToId } from '../scroll';
 
-const NAV = [
-  { id: 'roles', label: 'Open roles' },
-  { id: 'services', label: 'Services' },
-  { id: 'why', label: 'Why join us' },
-  { id: 'career', label: 'Career path' },
-  { id: 'benefits', label: 'Benefits' },
-  { id: 'apply-steps', label: 'How to apply' },
-  { id: 'faq', label: 'FAQ' },
-  { id: 'contact', label: 'Contact' },
+export const NAV = [
+  { to: '/roles', label: 'Open roles' },
+  { to: '/services', label: 'Services' },
+  { to: '/why-join-us', label: 'Why join us' },
+  { to: '/career-path', label: 'Career path' },
+  { to: '/benefits', label: 'Benefits' },
+  { to: '/how-to-apply', label: 'How to apply' },
+  { to: '/faq', label: 'FAQ' },
+  { to: '/contact', label: 'Contact' },
 ];
 
 /** In-page link that smooth-scrolls on the home page and routes there from other pages. */
@@ -91,8 +91,8 @@ export function Header() {
         <nav className="site-nav" aria-label="Main">
           <ul>
             {NAV.map((n) => (
-              <li key={n.id}>
-                <SectionLink id={n.id}>{n.label}</SectionLink>
+              <li key={n.to}>
+                <NavLink to={n.to}>{n.label}</NavLink>
               </li>
             ))}
           </ul>
@@ -118,11 +118,11 @@ export function Header() {
         <nav aria-label="Mobile">
           <ul>
             {NAV.map((n) => (
-              <li key={n.id}>
-                <SectionLink id={n.id} onNavigate={() => setOpen(false)}>
+              <li key={n.to}>
+                <NavLink to={n.to} onClick={() => setOpen(false)}>
                   {n.label}
                   <Icon name="arrow" size={18} />
-                </SectionLink>
+                </NavLink>
               </li>
             ))}
           </ul>
