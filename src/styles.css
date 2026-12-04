@@ -2566,7 +2566,43 @@ main:focus {
 }
 
 /* ============ Responsive ============ */
+/* Laptops: tighten the header so the full menu still fits on one line */
+@media (max-width: 1440px) {
+  .site-header__inner {
+    gap: 18px;
+  }
+  .motion-toggle--compact {
+    width: 42px;
+    padding: 0;
+    justify-content: center;
+  }
+  .motion-toggle--compact > span:not(.sr-only) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
 @media (max-width: 1320px) {
+  .logo__text strong {
+    font-size: 1.08rem;
+  }
+  .logo svg {
+    width: 34px;
+    height: 34px;
+  }
+  .site-nav a {
+    padding: 8px 7px;
+    font-size: 0.86rem;
+  }
+  .site-nav a::after {
+    left: 7px;
+    right: 7px;
+  }
+}
+@media (max-width: 1180px) {
   .site-nav {
     display: none;
   }
