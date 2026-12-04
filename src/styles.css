@@ -436,11 +436,12 @@ main:focus {
 .site-nav a {
   position: relative;
   display: block;
-  padding: 8px 11px;
+  padding: 8px 10px;
   font-size: 0.9rem;
   font-weight: 500;
   color: var(--ink-2);
   text-decoration: none;
+  white-space: nowrap;
   transition: color 0.2s;
 }
 .site-nav a::after {
@@ -482,6 +483,7 @@ main:focus {
   color: var(--ink-2);
   font-size: 0.84rem;
   font-weight: 500;
+  white-space: nowrap;
   cursor: pointer;
   transition: border-color 0.2s, color 0.2s;
 }
@@ -2564,7 +2566,7 @@ main:focus {
 }
 
 /* ============ Responsive ============ */
-@media (max-width: 1180px) {
+@media (max-width: 1320px) {
   .site-nav {
     display: none;
   }
@@ -2696,6 +2698,17 @@ main:focus {
   }
   :root {
     --header-h: 68px;
+  }
+  .logo {
+    gap: 10px;
+  }
+  .logo svg {
+    width: 34px;
+    height: 34px;
+  }
+  .logo__text strong {
+    font-size: 1.05rem;
+    white-space: nowrap;
   }
   .logo__text small {
     display: none;
@@ -2867,6 +2880,9 @@ main:focus {
   }
   .hero-note {
     display: none;
+  }
+  .logo__text strong {
+    font-size: 0.95rem;
   }
   .hero__media {
     padding-left: 12px;

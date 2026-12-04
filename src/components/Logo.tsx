@@ -14,8 +14,8 @@ export function Logo({ light = false }: { light?: boolean }) {
     <span className={`logo ${light ? 'logo--light' : ''}`}>
       <LogoMark />
       <span className="logo__text">
-        <strong>Smart Stack</strong>
-        <small>Home Care · Careers</small>
+        <strong>Smart Stack Home Care</strong>
+        <small>Careers</small>
       </span>
     </span>
   );
