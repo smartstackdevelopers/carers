@@ -2598,19 +2598,10 @@ main:focus {
     position: static;
   }
   .hero__grid {
-    grid-template-columns: 1fr;
-    min-height: 0;
-  }
-  .hero__intro {
-    max-width: 680px;
+    gap: 36px;
   }
   .hero__media {
-    max-width: 720px;
-    width: 100%;
-    margin-inline: auto;
-  }
-  .hero-photo {
-    aspect-ratio: 16 / 11;
+    padding-left: 24px;
   }
   .career__grid {
     grid-template-columns: 1fr;
@@ -2630,6 +2621,22 @@ main:focus {
   .day__intro {
     position: static;
   }
+  .hero__grid {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+  .hero__intro {
+    max-width: 680px;
+  }
+  .hero__media {
+    max-width: 720px;
+    width: 100%;
+    margin-inline: auto;
+    padding-left: 40px;
+  }
+  .hero-photo {
+    aspect-ratio: 16 / 11;
+  }
   .day__grid {
     gap: 40px;
   }
@@ -2645,27 +2652,8 @@ main:focus {
   .perk-row {
     grid-template-columns: 1fr;
   }
-  /* Career ladder becomes a vertical list with horizontal bars */
   .ladder {
-    display: grid;
-    gap: 22px;
-    height: auto;
-    border-bottom: 0;
-  }
-  .ladder__step {
-    height: auto;
-    flex-direction: column-reverse;
-  }
-  .ladder__label {
-    padding: 12px 0 0;
-  }
-  .ladder__bar {
-    width: var(--h);
-    height: 6px;
-    border-radius: 999px;
-    border: 0;
-    background: var(--sage);
-    transform-origin: left;
+    height: 420px;
   }
   .sticky-apply {
     position: fixed;
@@ -2762,6 +2750,146 @@ main:focus {
     font-size: 0.76rem;
     padding: 8px 12px;
   }
+  .section {
+    padding: 72px 0;
+  }
+  .section-head {
+    margin-bottom: 36px;
+  }
+  /* Career ladder becomes a list; each level has a progress bar on a faint track */
+  .ladder {
+    display: grid;
+    gap: 14px;
+    height: auto;
+    border-bottom: 0;
+  }
+  .ladder__step {
+    height: auto;
+    padding: 16px 18px 18px;
+    border-radius: 14px;
+    background: rgba(247, 245, 240, 0.05);
+    border: 1px solid rgba(247, 245, 240, 0.1);
+  }
+  .ladder__label {
+    padding: 0 0 14px;
+  }
+  .ladder__label h3 {
+    font-size: 1.12rem;
+  }
+  .ladder__label p {
+    font-size: 0.86rem;
+  }
+  .ladder__bar {
+    width: var(--w, 100%);
+    height: 4px;
+    border-radius: 999px;
+    border: 0;
+    background: var(--sage);
+    transform-origin: left;
+    box-shadow: none;
+  }
+  .ladder__step:nth-child(1) .ladder__bar { --w: 20%; }
+  .ladder__step:nth-child(2) .ladder__bar { --w: 40%; }
+  .ladder__step:nth-child(3) .ladder__bar { --w: 60%; }
+  .ladder__step:nth-child(4) .ladder__bar { --w: 80%; }
+  .ladder__step:nth-child(5) .ladder__bar { --w: 100%; }
+  .ladder__step:last-child .ladder__bar {
+    background: var(--sage);
+  }
+  /* Benefits: icon beside text to save height */
+  .benefit {
+    flex-direction: row;
+    padding: 20px;
+  }
+  .why-card {
+    padding: 26px 22px 24px;
+  }
+  /* Training timeline: tighter */
+  .timeline::before {
+    left: 17px;
+  }
+  .timeline li {
+    gap: 14px;
+  }
+  .timeline__dot {
+    width: 36px;
+    height: 36px;
+    font-size: 0.95rem;
+  }
+  .timeline li div {
+    padding: 16px 18px;
+  }
+  /* Full-width actions on phones */
+  .cta-band__actions,
+  .btn-row,
+  .empty__actions {
+    width: 100%;
+  }
+  .cta-band__actions .btn,
+  .btn-row .btn,
+  .empty__actions .btn,
+  .svc-cta .btn,
+  .center .btn {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+  .hero__ctas .btn {
+    flex: 1 1 auto;
+  }
+  .svc-cta {
+    padding: 18px;
+  }
+  .t-card blockquote {
+    font-size: 1.3rem;
+  }
+  .contact__list a {
+    font-size: 0.95rem;
+  }
+  /* 16px inputs stop iOS from zooming the page on focus */
+  .select select,
+  .field select,
+  .field input,
+  .field textarea,
+  .filters__search input,
+  .hero__search input {
+    font-size: 16px;
+  }
+  .site-footer {
+    padding-top: 60px;
+  }
+  .site-footer__legal {
+    flex-direction: column;
+  }
+}
+@media (max-width: 400px) {
+  .site-container {
+    width: calc(100% - 32px);
+  }
+  .hero-note {
+    display: none;
+  }
+  .hero__media {
+    padding-left: 12px;
+  }
+  .hero-inset {
+    width: 64%;
+  }
+  .stat {
+    padding: 24px 12px;
+  }
+  .stat__label {
+    font-size: 0.85rem;
+  }
+  .role-card,
+  .contact__form-wrap,
+  .form--apply,
+  .summary-card {
+    padding: 20px;
+  }
+  .svc {
+    padding: 18px;
+    gap: 12px;
+  }
   .day__item {
     grid-template-columns: 1fr;
     gap: 2px;
@@ -2800,6 +2928,39 @@ main:focus {
   }
   .form__nav .btn {
     flex: 1;
+  }
+}
+
+/* Short screens (phones held sideways): keep the pinned story caption on screen */
+@media (max-height: 520px) and (orientation: landscape) {
+  :root {
+    --header-h: 60px;
+  }
+  .story-intro {
+    display: none !important;
+  }
+  .story-foot {
+    flex-direction: row !important;
+    align-items: flex-end !important;
+    gap: 16px !important;
+  }
+  .story-caption {
+    padding: 12px 16px !important;
+    max-width: 52% !important;
+  }
+  .story-caption h3 {
+    font-size: 1.05rem !important;
+  }
+  .story-caption > p:last-child {
+    font-size: 0.85rem;
+    line-height: 1.4;
+  }
+  .hero {
+    padding-top: calc(var(--header-h) + 28px);
+  }
+  .mobile-menu li a {
+    padding: 12px 2px;
+    font-size: 1.15rem;
   }
 }
 

@@ -250,11 +250,11 @@ function ScrollStoryPlayer({ story }: { story: Story }) {
             <h2 id={`${story.id}-title`} className="m-0 font-head text-[clamp(1.6rem,1rem+2vw,2.8rem)] font-normal leading-tight text-white">
               {story.title}
             </h2>
-            <p className="mt-3 mb-0 hidden max-w-md text-white/75 md:block">{story.intro}</p>
+            <p className="story-intro mt-3 mb-0 hidden max-w-md text-white/75 md:block">{story.intro}</p>
           </header>
 
-          <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-            <div ref={captionRef} aria-live="polite" className="max-w-md rounded-2xl bg-ivory/95 p-6 text-ink shadow-xl backdrop-blur-md md:p-7">
+          <div className="story-foot flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+            <div ref={captionRef} aria-live="polite" className="story-caption max-w-md rounded-2xl bg-ivory/95 p-6 text-ink shadow-xl backdrop-blur-md md:p-7">
               <p className="m-0 mb-3 inline-flex items-center gap-2 text-xs font-semibold tracking-[0.14em] text-forest uppercase tabular-nums">
                 {pad(active + 1)} <span className="text-muted">/ {pad(n)}</span>
               </p>

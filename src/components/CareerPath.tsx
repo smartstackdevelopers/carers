@@ -16,18 +16,22 @@ export function CareerPath() {
   useEffect(() => {
     const el = ref.current;
     if (!el || reduced) return;
-    const ctx = gsap.context(() => {
+    // Bars grow upwards on wider screens and sideways on phones (where the ladder is a list).
+    const mm = gsap.matchMedia(el);
+    const build = (axis: 'scaleX' | 'scaleY') => {
       const tl = gsap.timeline({
         scrollTrigger: { trigger: '.ladder', start: 'top 85%', end: 'bottom 60%', scrub: 0.6 },
       });
-      tl.fromTo('.ladder__bar', { scaleY: 0 }, { scaleY: 1, ease: 'power2.out', stagger: 0.15, duration: 1 }).fromTo(
+      tl.fromTo('.ladder__bar', { [axis]: 0 }, { [axis]: 1, ease: 'power2.out', stagger: 0.15, duration: 1 }).fromTo(
         '.ladder__label',
         { opacity: 0, y: 12 },
         { opacity: 1, y: 0, stagger: 0.15, duration: 0.6 },
         0.3,
       );
-    }, el);
-    return () => ctx.revert();
+    };
+    mm.add('(min-width: 641px)', () => build('scaleY'));
+    mm.add('(max-width: 640px)', () => build('scaleX'));
+    return () => mm.revert();
   }, [reduced]);
 
   return (
