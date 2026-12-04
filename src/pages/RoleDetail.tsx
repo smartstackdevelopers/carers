@@ -6,6 +6,13 @@ import { RoleCard } from '../components/Roles';
 import { useReveal } from '../components/Reveal';
 import NotFound from './NotFound';
 import { COMPANY } from '../data/content';
+import { HERO_IMAGES, PageHero, type HeroImage } from '../components/PageHero';
+
+const ROLE_IMAGE: Record<string, HeroImage> = {
+  'Care & Support': HERO_IMAGES.care,
+  'Senior & Specialist': HERO_IMAGES.clinical,
+  'Office & Management': HERO_IMAGES.career,
+};
 
 export default function RoleDetail() {
   const { slug } = useParams();
@@ -37,28 +44,30 @@ export default function RoleDetail() {
 
   return (
     <div ref={ref} data-reveal-root>
-      <section className="page-hero" style={{ ['--accent' as string]: role.accent }}>
-        <div className="site-container">
-          <nav aria-label="Breadcrumb" className="crumbs">
-            <ol>
-              <li><Link to="/">Careers</Link></li>
-              <li><Link to="/roles">Open roles</Link></li>
-              <li aria-current="page">{role.title}</li>
-            </ol>
-          </nav>
+      <PageHero
+        key={role.slug}
+        crumbs={[{ to: '/', label: 'Careers' }, { to: '/roles', label: 'Open roles' }, { label: role.title }]}
+        above={
           <div className="page-hero__tags">
             <span className="tag tag--light">{role.category}</span>
             {role.types.map((t) => <span key={t} className="tag tag--light">{t}</span>)}
           </div>
-          <h1 className="h1-page">{role.title}</h1>
-          <p className="lead lead--light">{role.summary}</p>
-          <ul className="page-hero__facts">
-            <li><Icon name="pin" size={18} /> {role.location}</li>
-            <li><Icon name="pound" size={18} /> {role.pay}</li>
-            <li><Icon name="clock" size={18} /> {role.hours}</li>
-          </ul>
+        }
+        title={role.title}
+        lead={role.summary}
+        image={ROLE_IMAGE[role.category] ?? HERO_IMAGES.care}
+        badge={{ icon: 'pound', title: role.pay, text: role.location }}
+      >
+        <ul className="page-hero__facts">
+          <li><Icon name="pin" size={18} /> {role.location}</li>
+          <li><Icon name="clock" size={18} /> {role.hours}</li>
+        </ul>
+        <div className="page-hero__actions">
+          <Link to={`/apply/${role.slug}`} className="btn btn--primary">
+            Apply for this role <Icon name="arrow" size={18} />
+          </Link>
         </div>
-      </section>
+      </PageHero>
 
       <div className="site-container role-layout">
         <article className="role-body">

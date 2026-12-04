@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { getRole, ROLES } from '../data/roles';
 import { Icon } from '../components/Icon';
 import { COMPANY } from '../data/content';
+import { HERO_IMAGES, PageHero } from '../components/PageHero';
 import { CV_EXT, CV_MAX, CV_TYPES, emailOk, formatPostcode, phoneOk, postcodeOk } from '../validation';
 
 interface FormState {
@@ -282,19 +283,23 @@ export default function Apply() {
 
   return (
     <section className="apply">
-      <div className="apply__hero">
-        <div className="site-container">
-          <nav aria-label="Breadcrumb" className="crumbs">
-            <ol>
-              <li><Link to="/">Careers</Link></li>
-              {role && <li><Link to={`/roles/${role.slug}`}>{role.title}</Link></li>}
-              <li aria-current="page">Apply</li>
-            </ol>
-          </nav>
-          <h1 className="h1-page">{role ? `Apply: ${role.title}` : 'Apply to join Smart Stack'}</h1>
-          <p className="lead lead--light">It takes about 5 minutes. Your progress is saved on this device as you go.</p>
-        </div>
-      </div>
+      <PageHero
+        className="page-hero--apply"
+        crumbs={[
+          { to: '/', label: 'Careers' },
+          ...(role ? [{ to: `/roles/${role.slug}`, label: role.title }] : []),
+          { label: 'Apply' },
+        ]}
+        title={role ? <>Apply: <em>{role.title}</em></> : <>Apply to join <em>Smart Stack</em></>}
+        lead="It takes about 5 minutes. Your progress is saved on this device as you go."
+        image={HERO_IMAGES.apply}
+        badge={{ icon: 'clock', title: 'No CV needed', text: 'We reply within 2 working days' }}
+      >
+        <ul className="page-hero__facts">
+          <li><Icon name="check" size={18} /> {STEPS.length} short steps</li>
+          <li><Icon name="shield" size={18} /> Your details stay private</li>
+        </ul>
+      </PageHero>
 
       <div className="site-container apply__layout">
         <div className="apply__main">
