@@ -1,5 +1,6 @@
-// NOTE: Placeholder vacancies for the frontend build. Replace pay, locations and
-// dates with the company's real, approved vacancy data before going live.
+// Built-in vacancies. At start-up the live list from the API (GET /api/site) replaces
+// the contents of ROLES and LOCATIONS (see src/api.ts); this copy is only the fallback
+// and the starting data loaded by `npm run seed` in backend/. Manage real vacancies in the API.
 
 export type RoleCategory = 'Care & Support' | 'Senior & Specialist' | 'Office & Management';
 export type JobType = 'Full-time' | 'Part-time' | 'Live-in' | 'Nights' | 'Weekends' | 'Flexible';

@@ -1,16 +1,22 @@
-# Smart Stack Home Care – Careers website (frontend)
+# Smart Stack Home Care – Careers website
 
 A modern, 3D-animated careers and recruitment site for Smart Stack Home Care.
-Frontend only: no backend, nothing is sent anywhere yet.
+The API (NestJS + PostgreSQL) lives in [`backend/`](backend/README.md): vacancies, applications with CV upload,
+contact messages, job alerts, editable content and a secured staff API.
 
 ## Run it
 
+Start the API first (see [backend/README.md](backend/README.md)), then:
+
 ```powershell
 npm install
-npm run dev        # http://localhost:5180
-npm run build      # production build in dist/
+npm run dev        # http://localhost:5180  (/api is forwarded to http://localhost:4000)
+npm run build      # production build in dist/ (set VITE_API_URL to the API address)
 npm run typecheck
 ```
+
+On start-up the site loads live vacancies, FAQs, testimonials, company details and stats from `GET /api/site`
+(`src/api.ts`). If the API cannot be reached it falls back to the built-in content in `src/data/`.
 
 ## Stack
 
@@ -55,7 +61,6 @@ To add a story: put frames in a new folder, add a `Story` entry, then render `<S
 
 These are sample values written for the design. Replace them with real, approved content:
 
-- Vacancies, pay rates, locations and dates: `src/data/roles.ts`
-- Phone, email, address, hours, testimonials, stats: `src/data/content.ts`
+- Vacancies, pay rates, locations and dates: edit them through the staff API (`/api/admin/vacancies`)
+- Phone, email, address, hours, testimonials, stats, FAQs: staff API (`/api/admin/settings/*`, `/faqs`, `/testimonials`)
 - Social links and legal page links in `src/components/Footer.tsx` (currently `#`)
-- Form submit handlers in `src/pages/Apply.tsx` and `src/components/Sections.tsx` (`Contact`) only simulate sending.

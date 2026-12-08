@@ -4,6 +4,7 @@ import { APPLY_STEPS, BENEFITS, CARE_SERVICES, COMPANY, FAQS, STATS, TESTIMONIAL
 import { Icon } from './Icon';
 import { useMotion } from '../motion';
 import { emailOk, phoneOk } from '../validation';
+import { api, ApiError } from '../api';
 
 /* ---------------- Stats ---------------- */
 
@@ -394,6 +395,7 @@ export function Contact() {
   const [sent, setSent] = useState(false);
   const [errors, setErrors] = useState<ContactErrors>({});
   const [busy, setBusy] = useState(false);
+  const [sendError, setSendError] = useState<string | null>(null);
   const formRef = useRef<HTMLFormElement>(null);
 
   const submit = (e: FormEvent<HTMLFormElement>) => {
@@ -413,11 +415,22 @@ export function Contact() {
       return;
     }
     setBusy(true);
-    // Frontend only: no data leaves the browser yet.
-    window.setTimeout(() => {
-      setBusy(false);
-      setSent(true);
-    }, 700);
+    setSendError(null);
+    const form = e.currentTarget;
+    api('/contact', {
+      method: 'POST',
+      body: JSON.stringify({ name: v('name'), email: v('email'), phone: v('phone') || undefined, message: v('message'), consent: true }),
+    })
+      .then(() => {
+        form.reset();
+        setSent(true);
+      })
+      .catch((err: unknown) => {
+        const apiErr = err instanceof ApiError ? err : null;
+        if (apiErr && Object.keys(apiErr.fields).length) setErrors(apiErr.fields as ContactErrors);
+        setSendError(apiErr?.message ?? 'Something went wrong. Please try again.');
+      })
+      .finally(() => setBusy(false));
   };
 
   return (
@@ -490,6 +503,11 @@ export function Contact() {
                 <span>I agree to Smart Stack Home Care using these details to reply to me, as set out in the privacy policy.</span>
               </label>
               {errors.consent && <p className="field__error" id="c-consent-err">{errors.consent}</p>}
+              {sendError && (
+                <div className="error-summary" role="alert">
+                  <strong>{sendError}</strong>
+                </div>
+              )}
               <button className="btn btn--primary btn--block" type="submit" disabled={busy}>
                 {busy ? 'Sending…' : 'Send message'}
               </button>

@@ -9,6 +9,8 @@ import Home from './pages/Home';
 const RoleDetail = lazy(() => import('./pages/RoleDetail'));
 const Apply = lazy(() => import('./pages/Apply'));
 const NotFound = lazy(() => import('./pages/NotFound'));
+const Unsubscribe = lazy(() => import('./pages/Unsubscribe'));
+const AdminApp = lazy(() => import('./admin/AdminApp'));
 const pages = () => import('./pages/SectionPages');
 const RolesPage = lazy(() => pages().then((m) => ({ default: m.RolesPage })));
 const ServicesPage = lazy(() => pages().then((m) => ({ default: m.ServicesPage })));
@@ -53,15 +55,26 @@ function ScrollManager() {
 
 export default function App() {
   const { reduced } = useMotion();
+  const isAdmin = useLocation().pathname.startsWith('/admin');
 
   useEffect(() => {
-    if (reduced) {
+    if (reduced || isAdmin) {
       stopSmoothScroll();
       return;
     }
     startSmoothScroll();
     return () => stopSmoothScroll();
-  }, [reduced]);
+  }, [reduced, isAdmin]);
+
+  // The staff dashboard has its own layout, without the website header and footer.
+  if (isAdmin)
+    return (
+      <Suspense fallback={<div className="page-loading" role="status">Loading…</div>}>
+        <Routes>
+          <Route path="/admin/*" element={<AdminApp />} />
+        </Routes>
+      </Suspense>
+    );
 
   return (
     <>
@@ -85,6 +98,7 @@ export default function App() {
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/apply" element={<Apply />} />
             <Route path="/apply/:slug" element={<Apply />} />
+            <Route path="/unsubscribe" element={<Unsubscribe />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>

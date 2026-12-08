@@ -1,0 +1,24 @@
+# Own project name, so it never clashes with another compose project in a folder called "backend".
+name: smart-stack-careers
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: careers-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USER:-careers}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-careers}
+      POSTGRES_DB: ${DB_NAME:-careers}
+    ports:
+      - '${DB_PORT:-5433}:5432'
+    volumes:
+      - careers_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ${DB_USER:-careers} -d ${DB_NAME:-careers}']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  careers_pgdata:

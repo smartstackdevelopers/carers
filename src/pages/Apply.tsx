@@ -5,6 +5,7 @@ import { Icon } from '../components/Icon';
 import { COMPANY } from '../data/content';
 import { HERO_IMAGES, PageHero } from '../components/PageHero';
 import { CV_EXT, CV_MAX, CV_TYPES, emailOk, formatPostcode, phoneOk, postcodeOk } from '../validation';
+import { api, ApiError } from '../api';
 
 interface FormState {
   firstName: string;
@@ -63,6 +64,15 @@ const RTW = ['Yes, I have the right to work in the UK', 'Yes, with a visa that a
 const HEARD = ['Job website', 'Social media', 'Friend or family', 'Search engine', 'Job centre', 'Other'];
 
 type Errors = Partial<Record<keyof FormState | 'cv', string>>;
+
+/** Which step shows a field (used to jump to errors returned by the server). */
+const FIELD_STEPS: Record<string, number> = {
+  firstName: 0, lastName: 0, email: 0, phone: 0, postcode: 0, over18: 0,
+  role: 1, workTypes: 1, days: 1, start: 1, licence: 1, car: 1,
+  experience: 2, quals: 2, dbs: 2, rightToWork: 2, cv: 2, about: 2, heard: 2,
+  consent: 3, alerts: 3,
+};
+const stepOf = (field: string) => FIELD_STEPS[field] ?? -1;
 
 function validate(step: number, s: FormState, cvError: string | null): Errors {
   const e: Errors = {};
@@ -164,6 +174,7 @@ export default function Apply() {
   const [drag, setDrag] = useState(false);
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState<string | null>(null);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const headRef = useRef<HTMLHeadingElement>(null);
   const firstRender = useRef(true);
@@ -229,15 +240,33 @@ export default function Apply() {
       window.scrollTo({ top: 0 });
       return;
     }
+    void send();
+  };
+
+  const send = async () => {
     setBusy(true);
-    // Frontend only: simulate sending. Connect this to the backend API later.
-    window.setTimeout(() => {
-      const ref = `SSHC-${Date.now().toString(36).toUpperCase().slice(-6)}`;
+    setSubmitError(null);
+    const body = new FormData();
+    body.append('data', JSON.stringify({ ...s, car: s.licence === 'yes' ? s.car : '' }));
+    if (cv) body.append('cv', cv);
+    try {
+      const { reference } = await api<{ reference: string }>('/applications', { method: 'POST', body });
       localStorage.removeItem(DRAFT_KEY);
-      setBusy(false);
-      setDone(ref);
+      setDone(reference);
       window.scrollTo({ top: 0 });
-    }, 1100);
+    } catch (err) {
+      const e = err instanceof ApiError ? err : new ApiError('Something went wrong. Please try again.', 0);
+      const fieldErrs = e.fields as Errors;
+      const firstStep = Object.keys(fieldErrs).map(stepOf).filter((n) => n >= 0).sort()[0];
+      if (firstStep !== undefined) {
+        setErrors(fieldErrs);
+        setStep(firstStep);
+        window.scrollTo({ top: 0 });
+      }
+      setSubmitError(e.message);
+    } finally {
+      setBusy(false);
+    }
   };
 
   const back = () => {
@@ -270,7 +299,6 @@ export default function Apply() {
               <li><span>2</span> A recruiter calls you on {s.phone} for a friendly chat.</li>
               <li><span>3</span> We arrange your interview at a time that suits you.</li>
             </ol>
-            <p className="muted small">This is a frontend preview: no data has been sent anywhere yet.</p>
             <div className="btn-row btn-row--center">
               <Link to="/roles" className="btn btn--outline">Browse more roles</Link>
               <Link to="/" className="btn btn--primary">Back to careers home</Link>
@@ -319,9 +347,9 @@ export default function Apply() {
               {STEPS[step]}
             </h2>
 
-            {Object.values(errors).some(Boolean) && (
+            {(submitError || Object.values(errors).some(Boolean)) && (
               <div className="error-summary" role="alert">
-                <strong>Please check the highlighted answers.</strong>
+                <strong>{submitError ?? 'Please check the highlighted answers.'}</strong>
               </div>
             )}
 
