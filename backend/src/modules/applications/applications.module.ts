@@ -5,11 +5,11 @@ import { MessagesModule } from '../messages/messages.module.js';
 import { VacanciesModule } from '../vacancies/vacancies.module.js';
 import { AdminApplicationsController, PublicApplicationsController } from './applications.controller.js';
 import { ApplicationsService } from './applications.service.js';
-import { CvStorageService } from './cv-storage.service.js';
 
+// CvStorageService comes from the global CoreModule.
 @Module({
   imports: [TypeOrmModule.forFeature([Application, ApplicationEvent, StaffUser]), VacanciesModule, MessagesModule],
   controllers: [PublicApplicationsController, AdminApplicationsController],
-  providers: [ApplicationsService, CvStorageService],
+  providers: [ApplicationsService],
 })
 export class ApplicationsModule {}

@@ -1,21 +1,12 @@
-import { useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Button, Section, usePageTitle } from '../components/ui';
 
 export default function NotFound() {
-  useEffect(() => {
-    document.title = 'Page not found | Smart Stack Home Care Careers';
-  }, []);
+  usePageTitle('Page not found');
   return (
-    <section className="page-hero page-hero--center">
-      <div className="site-container">
-        <p className="eyebrow eyebrow--light">Error 404</p>
-        <h1 className="h1-page">We could not find that page</h1>
-        <p className="lead lead--light">The role may have closed or the link may be wrong.</p>
-        <div className="btn-row btn-row--center">
-          <Link to="/roles" className="btn btn--primary">See open roles</Link>
-          <Link to="/" className="btn btn--outline">Back to home</Link>
-        </div>
-      </div>
-    </section>
+    <Section className="account">
+      <h1 className="h1">Page not found</h1>
+      <p className="account__intro">Sorry, we couldn't find that page. It may have moved, or the link may be incomplete.</p>
+      <Button to="/">Back to the home page</Button>
+    </Section>
   );
 }

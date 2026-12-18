@@ -41,7 +41,7 @@ export default function Staff() {
     <>
       <PageHead
         title="Staff accounts"
-        sub="Admins can do everything. Recruiters manage vacancies, applications, messages and content."
+        sub="Super admins can do everything, including the website settings and home page video. Recruiters manage vacancies, applications, messages and content."
         actions={<button className="adm-btn adm-btn--primary" onClick={() => setForm({ email: '', full_name: '', role: 'recruiter', password: '' })}>Add staff member</button>}
       />
       <Alert>{error}</Alert>
@@ -56,7 +56,7 @@ export default function Staff() {
             <Field label="Role">
               <select value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value as StaffRole })}>
                 <option value="recruiter">Recruiter</option>
-                <option value="admin">Admin</option>
+                <option value="admin">Super admin</option>
               </select>
             </Field>
             <Field label="Starting password" hint="At least 12 characters.">
@@ -105,7 +105,7 @@ export default function Staff() {
                         style={{ width: 'auto' }}
                       >
                         <option value="recruiter">Recruiter</option>
-                        <option value="admin">Admin</option>
+                        <option value="admin">Super admin</option>
                       </select>
                     </td>
                     <td><Badge value={s.is_active ? 'active' : 'inactive'} label={s.is_active ? 'Active' : 'Deactivated'} /></td>

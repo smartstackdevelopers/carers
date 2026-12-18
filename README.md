@@ -1,8 +1,8 @@
-# Smart Stack Home Care – Careers website
+# PST Group – Social Care Recruitment website
 
-A modern, 3D-animated careers and recruitment site for Smart Stack Home Care.
-The API (NestJS + PostgreSQL) lives in [`backend/`](backend/README.md): vacancies, applications with CV upload,
-contact messages, job alerts, editable content and a secured staff API.
+A simple website for PST Group, built to match the design of https://pstgroup.uk.com.
+The API (NestJS + PostgreSQL) lives in [`backend/`](backend/README.md). It stores the messages sent through the website's
+forms (with an optional CV), job alert sign-ups and vacancies, and runs the staff dashboard at `/admin`.
 
 ## Run it
 
@@ -15,52 +15,48 @@ npm run build      # production build in dist/ (set VITE_API_URL to the API addr
 npm run typecheck
 ```
 
-On start-up the site loads live vacancies, FAQs, testimonials, company details and stats from `GET /api/site`
-(`src/api.ts`). If the API cannot be reached it falls back to the built-in content in `src/data/`.
+On start-up the site loads live vacancies and the home page video from `GET /api/site` (`src/api.ts`). If the API cannot
+be reached it uses the built-in roles in `src/data/roles.ts` and PST Group's own video. The forms need the API to be running.
 
 ## Stack
 
-Vite 8 · React 19 · TypeScript · Three.js 0.187 · @react-three/fiber 9 + drei 10 · GSAP 3 ScrollTrigger · Lenis smooth scroll · React Router 7.
-All 3D models are made in code (no downloaded models, images or videos).
+Vite 8 · React 19 · TypeScript · React Router 7 · plain CSS (`src/site.css`).
+Fonts: Raleway and Source Sans 3 from Google Fonts (`index.html`).
 
-### Styling
+## Pages
 
-- Tailwind CSS v4 (via `@tailwindcss/vite`) is used for new components such as `ScrollStory`. Brand colours are Tailwind tokens
-  in `src/index.css` (`bg-navy`, `text-brand-yellow`, `font-head`, ...).
-- The original site styles live in `src/styles.css`, loaded into a `legacy` CSS layer. Tailwind utilities always win over them.
-  Tailwind's preflight reset is not loaded, so existing pages keep their look.
-- The page-width wrapper is `.site-container` (renamed from `.container` so it does not clash with Tailwind's `container`).
+| Path | Page |
+| --- | --- |
+| `/` | Home: video hero, who we are, stats, WhatsApp channel, areas, roles we cover, "Tell us who you are" |
+| `/professional-development` | Online courses, pricing, how it works, training application form |
+| `/contact-us` | Contact numbers, WhatsApp, message form, address and hours |
+| `/how-to-apply` | What we expect, requirements, application form with CV |
+| `/jobs` | Job openings with search and filters (location, type of work), and the "Join Our Team" form with CV |
+| `/jobs/:slug` | One job: pay, hours, duties, requirements, job summary and an apply form with CV |
+| `/our-clients` | For care providers: features, PST app, how it works, specialisms |
+| `/sign-in`, `/create-account` | Staff sign-in (opens the dashboard) and account requests |
+| `/privacy-policy`, `/modern-slavery-statement`, `/terms-and-conditions` | Legal pages |
 
-## Photo scroll stories
+Old addresses from the previous site (`/contact-us-3`, `/jobs-1`, `/home-1`, `/m/account`, ...) redirect to the new pages,
+and `/roles/:slug` and `/apply/:slug` open the job's own page.
 
-`src/components/ScrollStory.tsx` turns a set of keyframes into a pinned, scroll-driven "video": GSAP ScrollTrigger maps scroll
-to frame position, and a canvas cross-fades the frames with a slow zoom. Captions and alt text are in `src/data/stories.ts`.
-Frames live in `public/sequences/<story>/lg` (1280px) and `/sm` (768px, used on phones), as WebP.
-To add a story: put frames in a new folder, add a `Story` entry, then render `<ScrollStory story={...} />`.
+Every form posts to `POST /api/contact` (JSON, or multipart with `data` + `cv` when a CV is attached), so all of them show
+in **Messages** in the staff dashboard, where staff can also download the CV.
 
-## Pages and sections
+## Content
 
-- `/` home: 3D hero (interactive stacked "homes" with a beating heart), stats, why join us,
-  **A day in the life** (scroll moves a camera through a 3D neighbourhood from morning to dusk),
-  open roles with search and filters, **Career path** (a 96-frame 3D sequence that plays with scroll),
-  benefits, training, testimonials, how to apply, FAQ, contact form, call-to-action band.
-- `/roles/:slug` role detail with summary card, similar roles and a sticky Apply bar on mobile.
-- `/apply` and `/apply/:slug` 4-step application form: client-side validation (UK phone and postcode,
-  email, CV type and size), draft saved on the device, review step, confirmation with a reference number.
-- 404 page.
+- Company details, links and images: `src/data/site.ts`
+- Jobs: `src/data/roles.ts` (or **Vacancies** in the staff dashboard, once the API is running)
+- Home page video: **Super admin → Website settings** in the staff dashboard (upload an MP4/WebM up to 100 MB, or paste a
+  YouTube or Vimeo link). Without one, PST Group's own Vimeo film plays.
+- Logo: `public/logo-on-dark.svg` (header) and `public/favicon.svg`
+- Courses: `src/data/courses.ts`
 
-## Performance and accessibility
+## Before going live
 
-- 3D code is lazy-loaded and only starts near the viewport; render loops pause off-screen; pixel ratio capped.
-- The career sequence is rendered once in the browser into WebP frames, then scrubbed with scroll (no live scene running).
-- "3D on / 3D off" button in the header; the system "reduce motion" setting is respected. With 3D off there is no live WebGL,
-  no smooth scrolling, and static versions of each animated section.
-- Keyboard friendly: skip link, visible focus, labelled form fields, error messages linked to fields.
-
-## Before going live – replace the placeholder content
-
-These are sample values written for the design. Replace them with real, approved content:
-
-- Vacancies, pay rates, locations and dates: edit them through the staff API (`/api/admin/vacancies`)
-- Phone, email, address, hours, testimonials, stats, FAQs: staff API (`/api/admin/settings/*`, `/faqs`, `/testimonials`)
-- Social links and legal page links in `src/components/Footer.tsx` (currently `#`)
+- Images are loaded from the old site's host (img1.wsimg.com). The `getty` and `stock` photos are licensed to GoDaddy
+  sites only: replace them with your own photos and put them in `public/`.
+- The testimonials on Our Clients are placeholders copied from the old site. Replace them with real ones.
+- The Terms and Conditions page is a placeholder (the old site's page was empty). Add the real terms.
+- The job descriptions (duties, requirements, nice to have) in `src/data/roles.ts` are written as starting text: check
+  and edit them in the dashboard.

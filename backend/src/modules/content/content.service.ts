@@ -5,6 +5,7 @@ import type { AuthUser } from '../../common/auth.js';
 import { compact } from '../../common/pagination.js';
 import { Faq, SiteSetting, Testimonial } from '../../database/entities.js';
 import { AuditService } from '../core/audit.service.js';
+import { HOME_VIDEO_KEY, toPublicHomeVideo } from '../media/home-video.js';
 import { VacanciesService } from '../vacancies/vacancies.service.js';
 import type { CompanyDto, FaqDto, StatsDto, TestimonialDto, UpdateFaqDto, UpdateTestimonialDto } from './content.dto.js';
 
@@ -33,6 +34,8 @@ export class ContentService {
       testimonials: testimonials.map(({ quote, name, role, color }) => ({ quote, name, role, color })),
       company: setting('company'),
       stats: setting('stats'),
+      /** null: the website shows its own video. */
+      homeVideo: toPublicHomeVideo(setting(HOME_VIDEO_KEY)),
     };
   }
 

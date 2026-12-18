@@ -143,7 +143,7 @@ export default function ApplicationDetail() {
               <dt>Email</dt><dd>{a.email}</dd>
               <dt>Phone</dt><dd>{a.phone}</dd>
               <dt>Postcode</dt><dd>{a.postcode}</dd>
-              <dt>Role</dt><dd>{a.role_slug === 'general' ? a.role_title : <a href={`/roles/${a.role_slug}`} target="_blank" rel="noreferrer">{a.role_title} ↗</a>}</dd>
+              <dt>Role</dt><dd>{a.role_slug === 'general' ? a.role_title : <a href={`/jobs/${a.role_slug}`} target="_blank" rel="noreferrer">{a.role_title} ↗</a>}</dd>
               <dt>Type of work</dt><dd>{a.work_types.join(', ')}</dd>
               <dt>Days</dt><dd>{a.days.join(', ')}</dd>
               <dt>Could start</dt><dd>{a.start_availability}</dd>

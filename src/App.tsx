@@ -1,75 +1,75 @@
-import { lazy, Suspense, useEffect, useLayoutEffect } from 'react';
-import { Route, Routes, useLocation } from 'react-router-dom';
+import { lazy, Suspense, useLayoutEffect } from 'react';
+import { Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
-import { useMotion } from './motion';
-import { holdScroll, releaseScroll, scrollToId, scrollToTop, startSmoothScroll, stopSmoothScroll, ScrollTrigger } from './scroll';
 import Home from './pages/Home';
 
-const RoleDetail = lazy(() => import('./pages/RoleDetail'));
-const Apply = lazy(() => import('./pages/Apply'));
-const NotFound = lazy(() => import('./pages/NotFound'));
+const ProfessionalDevelopment = lazy(() => import('./pages/ProfessionalDevelopment'));
+const ContactUs = lazy(() => import('./pages/ContactUs'));
+const HowToApply = lazy(() => import('./pages/HowToApply'));
+const Jobs = lazy(() => import('./pages/Jobs'));
+const JobDetail = lazy(() => import('./pages/JobDetail'));
+const OurClients = lazy(() => import('./pages/OurClients'));
+const SignIn = lazy(() => import('./pages/Account').then((m) => ({ default: m.SignIn })));
+const CreateAccount = lazy(() => import('./pages/Account').then((m) => ({ default: m.CreateAccount })));
+const PrivacyPolicy = lazy(() => import('./pages/Legal').then((m) => ({ default: m.PrivacyPolicy })));
+const ModernSlavery = lazy(() => import('./pages/Legal').then((m) => ({ default: m.ModernSlavery })));
+const Terms = lazy(() => import('./pages/Legal').then((m) => ({ default: m.Terms })));
 const Unsubscribe = lazy(() => import('./pages/Unsubscribe'));
+const NotFound = lazy(() => import('./pages/NotFound'));
 const AdminApp = lazy(() => import('./admin/AdminApp'));
-const pages = () => import('./pages/SectionPages');
-const RolesPage = lazy(() => pages().then((m) => ({ default: m.RolesPage })));
-const ServicesPage = lazy(() => pages().then((m) => ({ default: m.ServicesPage })));
-const WhyPage = lazy(() => pages().then((m) => ({ default: m.WhyPage })));
-const CareerPage = lazy(() => pages().then((m) => ({ default: m.CareerPage })));
-const BenefitsPage = lazy(() => pages().then((m) => ({ default: m.BenefitsPage })));
-const HowToApplyPage = lazy(() => pages().then((m) => ({ default: m.HowToApplyPage })));
-const FaqPage = lazy(() => pages().then((m) => ({ default: m.FaqPage })));
-const ContactPage = lazy(() => pages().then((m) => ({ default: m.ContactPage })));
+
+/** Old addresses (the GoDaddy site and the previous version of this site) that still get visitors. */
+const REDIRECTS: [string, string][] = [
+  ['/home-1', '/'],
+  ['/contact-us-3', '/contact-us'],
+  ['/contact', '/contact-us'],
+  ['/jobs-1', '/jobs'],
+  ['/roles', '/jobs'],
+  ['/apply', '/how-to-apply'],
+  ['/m/account', '/sign-in'],
+  ['/m/create-account', '/create-account'],
+];
+
+/** Old job addresses (/roles/:slug, /apply/:slug) open the job's own page. */
+function JobRedirect({ hash = '' }: { hash?: string }) {
+  const { slug } = useParams();
+  return <Navigate to={`/jobs/${slug}${hash}`} replace />;
+}
 
 /**
- * Every new page opens at the top (or at its #section when the link has one).
- * Smooth scrolling is held briefly so momentum from the previous page is ignored.
+ * Every new page opens at the top, or at its #section when the link has one.
+ * Pages load on demand, so the #section may appear a few frames later: keep looking for about a second.
  */
 function ScrollManager() {
   const { pathname, hash } = useLocation();
   useLayoutEffect(() => {
-    const id = hash.replace('#', '');
-    const place = () => {
-      if (id && scrollToId(id, true)) return;
-      scrollToTop();
+    const id = hash ? decodeURIComponent(hash.slice(1)) : '';
+    window.scrollTo(0, 0);
+    if (!id) return;
+    let frame = 0;
+    let tries = 0;
+    const find = () => {
+      const target = document.getElementById(id);
+      if (target) target.scrollIntoView();
+      else if (++tries < 60) frame = requestAnimationFrame(find);
     };
-    holdScroll();
-    place();
-    const raf = requestAnimationFrame(place);
-    const settle = window.setTimeout(place, 150);
-    const release = window.setTimeout(() => {
-      place();
-      releaseScroll();
-      ScrollTrigger.refresh();
-      if (id) scrollToId(id, true);
-    }, 450);
-    return () => {
-      cancelAnimationFrame(raf);
-      window.clearTimeout(settle);
-      window.clearTimeout(release);
-      releaseScroll();
-    };
+    find();
+    return () => cancelAnimationFrame(frame);
   }, [pathname, hash]);
   return null;
 }
 
-export default function App() {
-  const { reduced } = useMotion();
-  const isAdmin = useLocation().pathname.startsWith('/admin');
+const Loading = () => <div className="page-loading" role="status">Loading…</div>;
 
-  useEffect(() => {
-    if (reduced || isAdmin) {
-      stopSmoothScroll();
-      return;
-    }
-    startSmoothScroll();
-    return () => stopSmoothScroll();
-  }, [reduced, isAdmin]);
+export default function App() {
+  const { pathname } = useLocation();
+  const isAdmin = pathname.startsWith('/admin');
 
   // The staff dashboard has its own layout, without the website header and footer.
   if (isAdmin)
     return (
-      <Suspense fallback={<div className="page-loading" role="status">Loading…</div>}>
+      <Suspense fallback={<Loading />}>
         <Routes>
           <Route path="/admin/*" element={<AdminApp />} />
         </Routes>
@@ -81,24 +81,29 @@ export default function App() {
       <a className="skip-link" href="#main">
         Skip to main content
       </a>
-      <Header />
+      <Header overlay={pathname === '/'} />
       <ScrollManager />
       <main id="main" tabIndex={-1}>
-        <Suspense fallback={<div className="page-loading" role="status">Loading…</div>}>
+        <Suspense fallback={<Loading />}>
           <Routes>
             <Route path="/" element={<Home />} />
-            <Route path="/roles" element={<RolesPage />} />
-            <Route path="/roles/:slug" element={<RoleDetail />} />
-            <Route path="/services" element={<ServicesPage />} />
-            <Route path="/why-join-us" element={<WhyPage />} />
-            <Route path="/career-path" element={<CareerPage />} />
-            <Route path="/benefits" element={<BenefitsPage />} />
-            <Route path="/how-to-apply" element={<HowToApplyPage />} />
-            <Route path="/faq" element={<FaqPage />} />
-            <Route path="/contact" element={<ContactPage />} />
-            <Route path="/apply" element={<Apply />} />
-            <Route path="/apply/:slug" element={<Apply />} />
+            <Route path="/professional-development" element={<ProfessionalDevelopment />} />
+            <Route path="/contact-us" element={<ContactUs />} />
+            <Route path="/how-to-apply" element={<HowToApply />} />
+            <Route path="/jobs" element={<Jobs />} />
+            <Route path="/jobs/:slug" element={<JobDetail />} />
+            <Route path="/roles/:slug" element={<JobRedirect />} />
+            <Route path="/apply/:slug" element={<JobRedirect hash="#apply" />} />
+            <Route path="/our-clients" element={<OurClients />} />
+            <Route path="/sign-in" element={<SignIn />} />
+            <Route path="/create-account" element={<CreateAccount />} />
+            <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+            <Route path="/modern-slavery-statement" element={<ModernSlavery />} />
+            <Route path="/terms-and-conditions" element={<Terms />} />
             <Route path="/unsubscribe" element={<Unsubscribe />} />
+            {REDIRECTS.map(([from, to]) => (
+              <Route key={from} path={from} element={<Navigate to={to} replace />} />
+            ))}
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>

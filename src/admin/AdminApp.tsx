@@ -20,7 +20,7 @@ const AuditLog = lazy(() => import('./pages/AuditLog'));
 /** Staff dashboard at /admin. */
 export default function AdminApp() {
   useEffect(() => {
-    document.title = 'Staff dashboard | Smart Stack Home Care Careers';
+    document.title = 'Staff dashboard | PST Group';
     document.documentElement.classList.add('adm-root');
     return () => document.documentElement.classList.remove('adm-root');
   }, []);
@@ -64,9 +64,9 @@ function Login({ from }: { from: string }) {
     <div className="adm-login">
       <form className="adm-card adm-login__card" onSubmit={submit}>
         <div className="adm-brand">
-          <span className="adm-brand__mark">SS</span>
+          <span className="adm-brand__mark">PST</span>
           <div>
-            <strong>Smart Stack Home Care</strong>
+            <strong>PST Group</strong>
             <small>Staff dashboard</small>
           </div>
         </div>
@@ -81,7 +81,7 @@ function Login({ from }: { from: string }) {
         <button className="adm-btn adm-btn--primary adm-btn--block" disabled={busy}>
           {busy ? 'Signing in…' : 'Sign in'}
         </button>
-        <a className="adm-muted adm-small" href="/">← Back to the careers website</a>
+        <a className="adm-muted adm-small" href="/">← Back to the website</a>
       </form>
     </div>
   );
@@ -102,7 +102,7 @@ function Shell() {
     ['/admin/content', 'FAQs & stories'],
   ];
   const adminLinks: [string, string][] = [
-    ['/admin/settings', 'Company & stats'],
+    ['/admin/settings', 'Website settings'],
     ['/admin/staff', 'Staff accounts'],
     ['/admin/audit-log', 'Audit log'],
   ];
@@ -111,9 +111,9 @@ function Shell() {
     <div className={`adm ${open ? 'is-open' : ''}`}>
       <aside className="adm-side">
         <div className="adm-brand">
-          <span className="adm-brand__mark">SS</span>
+          <span className="adm-brand__mark">PST</span>
           <div>
-            <strong>Smart Stack</strong>
+            <strong>PST Group</strong>
             <small>Recruitment</small>
           </div>
         </div>
@@ -123,13 +123,13 @@ function Shell() {
               {label}
             </NavLink>
           ))}
-          {isAdmin && <p className="adm-side__group">Admin</p>}
+          {isAdmin && <p className="adm-side__group">Super admin</p>}
           {isAdmin && adminLinks.map(([to, label]) => <NavLink key={to} to={to}>{label}</NavLink>)}
         </nav>
         <div className="adm-side__foot">
           <NavLink to="/admin/account" className="adm-user">
             <strong>{user!.full_name}</strong>
-            <small>{user!.role === 'admin' ? 'Admin' : 'Recruiter'} · My account</small>
+            <small>{user!.role === 'admin' ? 'Super admin' : 'Recruiter'} · My account</small>
           </NavLink>
           <a href="/" target="_blank" rel="noreferrer">View website ↗</a>
           <button className="adm-btn adm-btn--ghost adm-btn--block" onClick={logout}>Sign out</button>
@@ -138,7 +138,7 @@ function Shell() {
       <div className="adm-main">
         <header className="adm-top">
           <button className="adm-btn adm-btn--ghost" onClick={() => setOpen((o) => !o)} aria-expanded={open}>Menu</button>
-          <strong>Smart Stack Recruitment</strong>
+          <strong>PST Group Recruitment</strong>
         </header>
         <main className="adm-content">
           <Suspense fallback={<p className="adm-muted">Loading…</p>}>

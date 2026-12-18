@@ -1,5 +1,5 @@
-import { COMPANY, FAQS, STATS, TESTIMONIALS } from './data/content';
-import { LOCATIONS, ROLES, type Role } from './data/roles';
+import { ROLES, type Role } from './data/roles';
+import { HOME_VIDEO, type HomeVideo } from './homeVideo';
 
 /**
  * Talks to the NestJS backend (backend/ folder).
@@ -45,35 +45,20 @@ export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
   return data as T;
 }
 
-interface SiteData {
-  roles: Role[];
-  faqs: typeof FAQS;
-  testimonials: typeof TESTIMONIALS;
-  company: typeof COMPANY | null;
-  stats: typeof STATS | null;
-}
-
-const replace = <T,>(target: T[], items: T[]) => target.splice(0, target.length, ...items);
-
 /**
- * Loads live vacancies and content before the first render and swaps them into the shared
- * data arrays, so every component keeps importing ROLES, FAQS, ... as before.
- * If the API cannot be reached in time, the built-in content is used.
+ * Loads what staff manage in the dashboard before the first render:
+ * the published vacancies (swapped into ROLES, for the Jobs pages) and the home page video.
+ * If the API cannot be reached in time, or has no vacancies, the built-in list and video are used.
  */
-export async function loadSiteData(timeoutMs = 4000) {
+export async function loadSiteData(timeoutMs = 3000) {
   const ctrl = new AbortController();
   const timer = window.setTimeout(() => ctrl.abort(), timeoutMs);
   try {
-    const site = await api<SiteData>('/site', { signal: ctrl.signal });
-    replace(ROLES, site.roles);
-    replace(LOCATIONS, Array.from(new Set(site.roles.map((r) => r.location.replace(/ \(.*\)$/, '')))).sort());
-    if (site.faqs.length) replace(FAQS, site.faqs);
-    if (site.testimonials.length) replace(TESTIMONIALS, site.testimonials);
-    if (site.stats?.length) replace(STATS, site.stats);
-    if (site.company) Object.assign(COMPANY, site.company);
+    const site = await api<{ roles: Role[]; homeVideo?: HomeVideo | null }>('/site', { signal: ctrl.signal });
+    if (site.roles?.length) ROLES.splice(0, ROLES.length, ...site.roles);
+    HOME_VIDEO.current = site.homeVideo ?? null;
     return true;
-  } catch (err) {
-    console.warn('Using built-in site content: the careers API is not reachable.', err);
+  } catch {
     return false;
   } finally {
     window.clearTimeout(timer);

@@ -32,6 +32,17 @@ function readSession(): Session | null {
   }
 }
 
+/** Signs a staff member in and keeps the session for the dashboard (also used by the website's Sign in page). */
+export async function staffLogin(email: string, password: string): Promise<Session> {
+  const res = await api<{ accessToken: string; user: StaffUser }>('/auth/login', {
+    method: 'POST',
+    body: JSON.stringify({ email, password }),
+  });
+  const s = { token: res.accessToken, user: res.user };
+  sessionStorage.setItem(KEY, JSON.stringify(s));
+  return s;
+}
+
 interface AuthValue {
   user: StaffUser | null;
   isAdmin: boolean;
@@ -41,6 +52,8 @@ interface AuthValue {
   request: <T>(path: string, init?: RequestInit) => Promise<T>;
   /** Downloads a protected file (CV, CSV). */
   download: (path: string, fallbackName: string) => Promise<void>;
+  /** Sends a large file with the staff token, reporting progress from 0 to 1. */
+  upload: <T>(path: string, body: FormData, onProgress?: (done: number) => void) => Promise<T>;
 }
 
 const AuthContext = createContext<AuthValue | null>(null);
@@ -54,13 +67,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const login = useCallback(async (email: string, password: string) => {
-    const res = await api<{ accessToken: string; user: StaffUser }>('/auth/login', {
-      method: 'POST',
-      body: JSON.stringify({ email, password }),
-    });
-    const s = { token: res.accessToken, user: res.user };
-    sessionStorage.setItem(KEY, JSON.stringify(s));
-    setSession(s);
+    setSession(await staffLogin(email, password));
   }, []);
 
   const request = useCallback(
@@ -94,9 +101,45 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     [session?.token, logout],
   );
 
+  // fetch() cannot report upload progress, so this uses XMLHttpRequest.
+  const upload = useCallback(
+    <T,>(path: string, body: FormData, onProgress?: (done: number) => void) =>
+      new Promise<T>((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        xhr.open('POST', `${API_URL}${path}`);
+        xhr.setRequestHeader('Accept', 'application/json');
+        xhr.setRequestHeader('Authorization', `Bearer ${session?.token ?? ''}`);
+        xhr.upload.onprogress = (e) => {
+          if (e.lengthComputable) onProgress?.(e.loaded / e.total);
+        };
+        xhr.onerror = () => reject(new ApiError('We could not reach our server. Please check your connection and try again.', 0));
+        xhr.onload = () => {
+          let data: { message?: unknown; field?: string; fields?: Record<string, string> } = {};
+          try {
+            data = JSON.parse(xhr.responseText || '{}');
+          } catch {
+            /* not JSON */
+          }
+          if (xhr.status >= 200 && xhr.status < 300) return resolve(data as T);
+          if (xhr.status === 401) logout();
+          const fields = { ...(data.fields ?? {}) };
+          if (data.field && typeof data.message === 'string') fields[data.field] = data.message;
+          const message =
+            xhr.status === 413
+              ? 'That file is too large.'
+              : typeof data.message === 'string'
+                ? data.message
+                : 'The upload did not work. Please try again.';
+          reject(new ApiError(message, xhr.status, fields));
+        };
+        xhr.send(body);
+      }),
+    [session?.token, logout],
+  );
+
   const value = useMemo<AuthValue>(
-    () => ({ user: session?.user ?? null, isAdmin: session?.user.role === 'admin', login, logout, request, download }),
-    [session, login, logout, request, download],
+    () => ({ user: session?.user ?? null, isAdmin: session?.user.role === 'admin', login, logout, request, download, upload }),
+    [session, login, logout, request, download, upload],
   );
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

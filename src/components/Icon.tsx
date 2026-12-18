@@ -1,37 +1,26 @@
-const PATHS: Record<string, string> = {
-  heart: 'M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.3 4.5 6.8 4.5c2 0 3.4 1.1 4.2 2.4.8-1.3 2.2-2.4 4.2-2.4 3.5 0 5.4 3.5 4.1 6.8-1.8 4.6-7.3 9.2-7.3 9.2Z',
-  shield: 'M12 3 4.5 6v5.5c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V6L12 3Zm-3 9 2.2 2.2L15.5 10',
-  calendar: 'M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v10a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5v-10ZM4 10h16M8.5 3v4M15.5 3v4M8 14h2M14 14h2',
-  stairs: 'M3 20h5v-4h4v-4h4V8h5M3 20h18',
-  phone: 'M8 3h8a1.5 1.5 0 0 1 1.5 1.5v15A1.5 1.5 0 0 1 16 21H8a1.5 1.5 0 0 1-1.5-1.5v-15A1.5 1.5 0 0 1 8 3Zm3 15h2',
-  star: 'm12 3.5 2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8L12 3.5Z',
-  pound: 'M16.5 6.5A3.7 3.7 0 0 0 13.2 4.5c-2.1 0-3.7 1.6-3.7 3.7V19M7 12.5h6.5M7 19h10',
-  car: 'M5 16.5h14M6.5 16.5V19M17.5 16.5V19M4.5 16.5v-4l2-5h11l2 5v4M7 13.5h.01M17 13.5h.01M4.5 12.5h15',
-  graduation: 'm12 5 9.5 4.5L12 14 2.5 9.5 12 5Zm-5.5 7v4c1.5 1.5 3.5 2.2 5.5 2.2s4-.7 5.5-2.2v-4M21.5 9.5v5',
-  sun: 'M12 16.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9ZM12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4',
-  piggy: 'M5 11.5c0-3 3-5.5 7-5.5 1.3 0 2.5.3 3.5.7L18 5v3.2c.8.8 1.3 1.7 1.5 2.8H21v3h-1.7a6 6 0 0 1-1.8 2.3V19h-3v-1.3c-.8.2-1.6.3-2.5.3s-1.7-.1-2.5-.3V19h-3v-2.4C5.6 15.4 5 13.5 5 11.5ZM15 10.5h.01M3 10c0 1 .7 1.5 2 1.5',
-  gift: 'M4 10h16v3H4v-3ZM5.5 13H18.5v7H5.5v-7ZM12 10v10M12 10C10.5 10 7 9.5 7 7.3 7 5.9 8.4 5 9.6 5.6 11 6.3 12 10 12 10Zm0 0c1.5 0 5-.5 5-2.7 0-1.4-1.4-2.3-2.6-1.7C13 6.3 12 10 12 10Z',
-  shirt: 'M8.5 4 4 6.5 5.5 10.5 7.5 9.5V20h9V9.5l2 1L20 6.5 15.5 4c-.5 1.5-1.9 2.5-3.5 2.5S9 5.5 8.5 4Z',
-  clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0-13v4.5l3 2',
-  search: 'M10.5 18a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15Zm5.3-2.2L21 21',
-  pin: 'M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11Zm0-8.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z',
-  briefcase: 'M4 8.5A1.5 1.5 0 0 1 5.5 7h13A1.5 1.5 0 0 1 20 8.5v10a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5v-10ZM9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M4 12.5h16',
-  arrow: 'M5 12h14m-5-5 5 5-5 5',
-  back: 'M19 12H5m5-5-5 5 5 5',
-  check: 'm5 12.5 4.5 4.5L19 7.5',
-  plus: 'M12 5v14M5 12h14',
-  mail: 'M4 6.5h16v11H4v-11Zm0 .5 8 6 8-6',
-  menu: 'M4 7h16M4 12h16M4 17h16',
-  close: 'M6 6l12 12M18 6 6 18',
-  upload: 'M12 16V4m-5 5 5-5 5 5M4.5 15.5V19a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5v-3.5',
-  file: 'M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm7 0v5h5',
-  play: 'M8 5.5v13l10.5-6.5L8 5.5Z',
-  pause: 'M8 5h3v14H8V5Zm5 0h3v14h-3V5Z',
-  sparkle: 'M12 3c.6 3.9 2.1 5.4 6 6-3.9.6-5.4 2.1-6 6-.6-3.9-2.1-5.4-6-6 3.9-.6 5.4-2.1 6-6Zm6.5 11c.3 1.9 1 2.6 3 3-2 .3-2.7 1-3 3-.3-2-1-2.7-3-3 2-.4 2.7-1.1 3-3Z',
-  users: 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm-6 9c0-3.3 2.7-6 6-6s6 2.7 6 6M16 4.3a3.5 3.5 0 0 1 0 6.4M18 14.4c1.8.9 3 2.9 3 5.1',
-};
+import type { SVGProps } from 'react';
 
-export function Icon({ name, size = 22, className, label }: { name: string; size?: number; className?: string; label?: string }) {
+const PATHS = {
+  search: <><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></>,
+  user: <><circle cx="12" cy="8" r="4.25" /><path d="M4.5 21c.9-4 3.8-6.25 7.5-6.25S18.6 17 19.5 21" /></>,
+  chevron: <path d="m6 9 6 6 6-6" />,
+  menu: <path d="M4 7h16M4 12h16M4 17h16" />,
+  close: <path d="M6 6l12 12M18 6 6 18" />,
+  plus: <path d="M12 5v14M5 12h14" />,
+  attach: <path d="M20 11.5 12.3 19.2a5 5 0 0 1-7.1-7.1l8-8a3.3 3.3 0 0 1 4.7 4.7l-8 8a1.7 1.7 0 0 1-2.4-2.4l7.3-7.3" />,
+  pin: <><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" /><circle cx="12" cy="10" r="2.3" /></>,
+  pound: <path d="M16.2 7.4A3.6 3.6 0 0 0 9.6 9.2V14c0 2.1-.9 3.8-2.4 5H17M7 13.2h7" />,
+  clock: <><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></>,
+  calendar: <><rect x="4" y="5.5" width="16" height="14.5" rx="2" /><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4" /></>,
+  briefcase: <><rect x="3.5" y="7.5" width="17" height="12" rx="2" /><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5M3.5 13h17" /></>,
+  car: <><path d="M4.5 16.5v-3.2l1.8-4.6a2 2 0 0 1 1.9-1.2h7.6a2 2 0 0 1 1.9 1.2l1.8 4.6v3.2Z" /><path d="M6.5 16.5V19M17.5 16.5V19M4.5 13h15" /></>,
+  check: <path d="m5 12.5 4.5 4.5L19 7.5" />,
+  arrow: <path d="M5 12h14M13 6l6 6-6 6" />,
+} as const;
+
+export type IconName = keyof typeof PATHS;
+
+export function Icon({ name, size = 22, ...rest }: { name: IconName; size?: number } & SVGProps<SVGSVGElement>) {
   return (
     <svg
       width={size}
@@ -39,16 +28,64 @@ export function Icon({ name, size = 22, className, label }: { name: string; size
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth={1.8}
+      strokeWidth="1.6"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className={className}
-      aria-hidden={label ? undefined : true}
-      role={label ? 'img' : undefined}
-      aria-label={label}
+      aria-hidden="true"
       focusable="false"
+      {...rest}
     >
-      <path d={PATHS[name] ?? PATHS.sparkle} />
+      {PATHS[name]}
     </svg>
   );
+}
+
+/** Filled brand icons (social links, WhatsApp). */
+export function BrandIcon({ name, size = 32 }: { name: 'Facebook' | 'Instagram' | 'LinkedIn' | 'X' | 'WhatsApp'; size?: number }) {
+  const common = { width: size, height: size, viewBox: '0 0 32 32', 'aria-hidden': true, focusable: false } as const;
+  switch (name) {
+    case 'Facebook':
+      return (
+        <svg {...common} fill="currentColor">
+          <path d="M16 1a15 15 0 0 0-2.34 29.82V20.33H9.85V16h3.81v-3.3c0-3.76 2.24-5.84 5.67-5.84 1.64 0 3.36.29 3.36.29v3.69h-1.9c-1.86 0-2.44 1.16-2.44 2.34V16h4.16l-.67 4.33h-3.5v10.49A15 15 0 0 0 16 1Z" />
+        </svg>
+      );
+    case 'Instagram':
+      return (
+        <svg {...common}>
+          <circle cx="16" cy="16" r="15" fill="currentColor" />
+          <rect x="9" y="9" width="14" height="14" rx="4" fill="none" stroke="var(--icon-cut, #2c3e4a)" strokeWidth="1.8" />
+          <circle cx="16" cy="16" r="3.3" fill="none" stroke="var(--icon-cut, #2c3e4a)" strokeWidth="1.8" />
+          <circle cx="20.3" cy="11.7" r="1" fill="var(--icon-cut, #2c3e4a)" />
+        </svg>
+      );
+    case 'LinkedIn':
+      return (
+        <svg {...common}>
+          <circle cx="16" cy="16" r="15" fill="currentColor" />
+          <path
+            transform="translate(8.6 8.4) scale(.62)"
+            fill="var(--icon-cut, #2c3e4a)"
+            d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452z"
+          />
+        </svg>
+      );
+    case 'X':
+      return (
+        <svg {...common}>
+          <circle cx="16" cy="16" r="15" fill="currentColor" />
+          <path
+            transform="translate(9 9) scale(.58)"
+            fill="var(--icon-cut, #2c3e4a)"
+            d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
+          />
+        </svg>
+      );
+    case 'WhatsApp':
+      return (
+        <svg {...common} fill="currentColor">
+          <path d="M16.04 3C8.86 3 3.02 8.83 3.02 16c0 2.3.6 4.53 1.74 6.5L3 29l6.68-1.75A13 13 0 0 0 16.04 29C23.2 29 29 23.17 29 16S23.2 3 16.04 3Zm0 23.8c-2 0-3.95-.54-5.66-1.55l-.4-.24-3.97 1.04 1.06-3.86-.26-.4A10.76 10.76 0 0 1 5.2 16c0-5.96 4.86-10.8 10.84-10.8 5.97 0 10.8 4.84 10.8 10.8 0 5.97-4.84 10.8-10.8 10.8Zm5.93-8.08c-.33-.16-1.93-.95-2.23-1.06-.3-.11-.52-.16-.73.16-.22.33-.84 1.06-1.03 1.27-.19.22-.38.25-.7.08-.33-.16-1.38-.5-2.62-1.62-.97-.86-1.62-1.93-1.81-2.25-.19-.33-.02-.5.14-.67.15-.14.33-.38.49-.57.16-.19.22-.33.33-.54.1-.22.05-.41-.03-.57-.08-.16-.73-1.76-1-2.41-.27-.63-.53-.55-.73-.56h-.62c-.22 0-.57.08-.87.41-.3.33-1.14 1.11-1.14 2.71s1.17 3.15 1.33 3.36c.16.22 2.3 3.5 5.57 4.91.78.34 1.39.54 1.86.69.78.25 1.5.21 2.06.13.63-.1 1.93-.79 2.2-1.55.27-.76.27-1.41.19-1.55-.08-.14-.3-.22-.62-.38Z" />
+        </svg>
+      );
+  }
 }

@@ -28,7 +28,7 @@ export default function Account() {
 
   return (
     <>
-      <PageHead title="My account" sub={`${user!.full_name} · ${user!.email} · ${user!.role === 'admin' ? 'Admin' : 'Recruiter'}`} />
+      <PageHead title="My account" sub={`${user!.full_name} · ${user!.email} · ${user!.role === 'admin' ? 'Super admin' : 'Recruiter'}`} />
       <form className="adm-card" onSubmit={submit} style={{ maxWidth: 480 }}>
         <h2>Change password</h2>
         <Alert>{error}</Alert>

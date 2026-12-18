@@ -241,6 +241,12 @@ export class ContactMessage {
 
   @Column({ type: 'text', nullable: true }) staff_note: string | null;
 
+  /** Optional CV sent with the website's simple application forms. */
+  @Column({ type: 'text', nullable: true, select: false }) cv_path: string | null;
+  @Column({ type: 'text', nullable: true }) cv_name: string | null;
+  @Column({ type: 'text', nullable: true }) cv_mime: string | null;
+  @Column({ type: 'int', nullable: true }) cv_size: number | null;
+
   @CreateDateColumn({ type: 'timestamptz' }) created_at: Date;
   @UpdateDateColumn({ type: 'timestamptz' }) updated_at: Date;
 }

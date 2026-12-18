@@ -12,6 +12,7 @@ import { AuthModule } from './modules/auth/auth.module.js';
 import { ContentModule } from './modules/content/content.module.js';
 import { CoreModule } from './modules/core/core.module.js';
 import { DashboardModule } from './modules/dashboard/dashboard.module.js';
+import { MediaModule } from './modules/media/media.module.js';
 import { MessagesModule } from './modules/messages/messages.module.js';
 import { VacanciesModule } from './modules/vacancies/vacancies.module.js';
 
@@ -38,6 +39,7 @@ class HealthController {
     ApplicationsModule,
     MessagesModule,
     ContentModule,
+    MediaModule,
     DashboardModule,
   ],
   controllers: [HealthController],

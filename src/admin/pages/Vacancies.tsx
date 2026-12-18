@@ -102,7 +102,7 @@ export default function Vacancies() {
                           <button className="adm-btn adm-btn--small" onClick={() => setVacancyStatus(v, 'published')}>Publish</button>
                         )}
                         {v.status === 'published' && (
-                          <a className="adm-btn adm-btn--small" href={`/roles/${v.slug}`} target="_blank" rel="noreferrer">View ↗</a>
+                          <a className="adm-btn adm-btn--small" href={`/jobs/${v.slug}`} target="_blank" rel="noreferrer">View ↗</a>
                         )}
                         <button className="adm-btn adm-btn--small" onClick={() => duplicate(v)}>Copy</button>
                         <button className="adm-btn adm-btn--small adm-btn--danger" onClick={() => remove(v)}>Delete</button>

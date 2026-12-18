@@ -1,139 +1,125 @@
-import { useEffect, useState, type MouseEvent, type ReactNode } from 'react';
-import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { Logo } from './Logo';
+import { useEffect, useId, useRef, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { MORE_NAV, NAV } from '../data/site';
 import { Icon } from './Icon';
-import { useMotion } from '../motion';
-import { scrollToId } from '../scroll';
+import { SearchPanel } from './SearchPanel';
 
-export const NAV = [
-  { to: '/roles', label: 'Open roles' },
-  { to: '/services', label: 'Services' },
-  { to: '/why-join-us', label: 'Why join us' },
-  { to: '/career-path', label: 'Career path' },
-  { to: '/benefits', label: 'Benefits' },
-  { to: '/how-to-apply', label: 'How to apply' },
-  { to: '/faq', label: 'FAQ' },
-  { to: '/contact', label: 'Contact' },
-];
-
-/** In-page link that smooth-scrolls on the home page and routes there from other pages. */
-export function SectionLink({ id, children, className, onNavigate }: { id: string; children: ReactNode; className?: string; onNavigate?: () => void }) {
-  const { pathname } = useLocation();
-  const navigate = useNavigate();
-  const onClick = (e: MouseEvent<HTMLAnchorElement>) => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
-    e.preventDefault();
-    onNavigate?.();
-    if (pathname === '/') {
-      scrollToId(id);
-      history.replaceState(null, '', `/#${id}`);
-    } else {
-      navigate(`/#${id}`);
-    }
-  };
-  return (
-    <a href={`/#${id}`} className={className} onClick={onClick}>
-      {children}
-    </a>
-  );
-}
-
-export function MotionToggle({ compact = false }: { compact?: boolean }) {
-  const { reduced, setUserPref } = useMotion();
-  return (
-    <button
-      type="button"
-      className={`motion-toggle ${compact ? 'motion-toggle--compact' : ''}`}
-      aria-pressed={!reduced}
-      onClick={() => setUserPref(reduced ? 'full' : 'reduce')}
-      title={reduced ? 'Turn animations on' : 'Reduce motion'}
-    >
-      <Icon name={reduced ? 'play' : 'pause'} size={16} />
-      <span>{reduced ? 'Motion off' : 'Motion on'}</span>
-      <span className="sr-only">{reduced ? ', animations are reduced. Activate to turn them on.' : ', activate to reduce motion.'}</span>
-    </button>
-  );
-}
-
-export function Header() {
-  const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
-  const { pathname } = useLocation();
-
-  useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 24);
-    on();
-    window.addEventListener('scroll', on, { passive: true });
-    return () => window.removeEventListener('scroll', on);
-  }, []);
-
-  useEffect(() => setOpen(false), [pathname]);
-
+/** Closes a popup when the user clicks outside it or presses Escape. */
+function useDismiss(open: boolean, close: () => void) {
+  const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
-    document.addEventListener('keydown', onKey);
-    document.body.classList.add('menu-open');
-    return () => {
-      document.removeEventListener('keydown', onKey);
-      document.body.classList.remove('menu-open');
+    const onDown = (e: PointerEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) close();
     };
-  }, [open]);
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && close();
+    document.addEventListener('pointerdown', onDown);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('pointerdown', onDown);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [open, close]);
+  return ref;
+}
 
-  const solid = scrolled || pathname !== '/';
+function Dropdown({ label, icon, items, align = 'left' }: { label: string; icon?: boolean; items: { to: string; label: string }[]; align?: 'left' | 'right' }) {
+  const [open, setOpen] = useState(false);
+  const ref = useDismiss(open, () => setOpen(false));
+  const id = useId();
+  const { pathname } = useLocation();
+  const active = items.some((i) => i.to === pathname);
+  useEffect(() => setOpen(false), [pathname]);
 
   return (
-    <header className={`site-header ${solid ? 'is-solid' : ''} ${open ? 'is-open' : ''}`}>
-      <div className="site-container site-header__inner">
-        <Link to="/" className="site-header__brand" aria-label="Smart Stack Home Care Careers, home">
-          <Logo />
+    <div className="dropdown" ref={ref}>
+      <button
+        type="button"
+        className={`nav-link${icon ? ' icon-btn' : ''}${active ? ' active' : ''}`}
+        aria-expanded={open}
+        aria-controls={id}
+        aria-label={icon ? label : undefined}
+        onClick={() => setOpen((o) => !o)}
+      >
+        {icon ? <Icon name="user" size={26} /> : <>{label} <Icon name="chevron" size={16} className={open ? 'flip' : ''} /></>}
+      </button>
+      <ul id={id} className={`dropdown-menu dropdown-menu--${align}`} hidden={!open}>
+        {items.map((i) => (
+          <li key={i.to}>
+            <Link to={i.to}>{i.label}</Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+const ACCOUNT = [
+  { to: '/sign-in', label: 'Sign In' },
+  { to: '/create-account', label: 'Create Account' },
+];
+
+export function Header({ overlay = false }: { overlay?: boolean }) {
+  const [menu, setMenu] = useState(false);
+  const [search, setSearch] = useState(false);
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    setMenu(false);
+    setSearch(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    document.body.classList.toggle('no-scroll', menu);
+    if (!menu) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setMenu(false);
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [menu]);
+
+  return (
+    <header className={`site-header${overlay ? ' site-header--overlay' : ''}`}>
+      <div className="site-header__inner">
+        <Link to="/" className="logo">
+          <img src="/logo-on-dark.svg" alt="Smart Stack Home Care – home page" width={436} height={100} />
         </Link>
-        <nav className="site-nav" aria-label="Main">
-          <ul>
-            {NAV.map((n) => (
-              <li key={n.to}>
-                <NavLink to={n.to}>{n.label}</NavLink>
-              </li>
-            ))}
-          </ul>
+
+        <nav className="main-nav" aria-label="Main">
+          {NAV.map((n) => (
+            <NavLink key={n.to} to={n.to} end className="nav-link">
+              {n.label}
+            </NavLink>
+          ))}
+          <Dropdown label="More" items={MORE_NAV} />
         </nav>
-        <div className="site-header__actions">
-          <MotionToggle compact />
-          <Link to="/apply" className="btn btn--primary btn--sm">
-            Apply now
-          </Link>
-          <button
-            type="button"
-            className="menu-btn"
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            aria-label={open ? 'Close menu' : 'Open menu'}
-            onClick={() => setOpen((o) => !o)}
-          >
-            <Icon name={open ? 'close' : 'menu'} />
+
+        <div className="header-icons">
+          <button type="button" className="icon-btn" aria-label="Search the site" onClick={() => setSearch(true)}>
+            <Icon name="search" size={26} />
+          </button>
+          <Dropdown label="Account" icon items={ACCOUNT} align="right" />
+          <button type="button" className="icon-btn menu-btn" aria-label="Open menu" aria-expanded={menu} onClick={() => setMenu(true)}>
+            <Icon name="menu" size={28} />
           </button>
         </div>
       </div>
-      <div id="mobile-menu" className="mobile-menu" hidden={!open}>
-        <nav aria-label="Mobile">
-          <ul>
-            {NAV.map((n) => (
-              <li key={n.to}>
-                <NavLink to={n.to} onClick={() => setOpen(false)}>
-                  {n.label}
-                  <Icon name="arrow" size={18} />
-                </NavLink>
-              </li>
+
+      {menu && (
+        <div className="drawer" role="dialog" aria-modal="true" aria-label="Menu">
+          <button type="button" className="icon-btn drawer__close" aria-label="Close menu" onClick={() => setMenu(false)}>
+            <Icon name="close" size={30} />
+          </button>
+          <nav aria-label="Mobile">
+            {[...NAV, ...MORE_NAV, ...ACCOUNT].map((n) => (
+              <NavLink key={n.to} to={n.to} end>
+                {n.label}
+              </NavLink>
             ))}
-          </ul>
-          <div className="mobile-menu__foot">
-            <MotionToggle />
-            <Link to="/apply" className="btn btn--primary">
-              Apply now
-            </Link>
-          </div>
-        </nav>
-      </div>
+          </nav>
+        </div>
+      )}
+
+      {search && <SearchPanel onClose={() => setSearch(false)} />}
     </header>
   );
 }

@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { useAuth } from '../auth';
 import { Alert, errorText, Field, Loading, PageHead } from '../ui';
+import { HomeVideoCard } from './HomeVideoCard';
 
 interface Company {
   name: string;
@@ -61,7 +62,8 @@ export default function Settings() {
 
   return (
     <>
-      <PageHead title="Company & stats" sub="Contact details, opening hours and the numbers shown on the website." />
+      <PageHead title="Website settings" sub="The home page video, contact details, opening hours and the numbers shown on the website." />
+      <HomeVideoCard />
       {msg && <Alert kind={msg.kind}>{msg.text}</Alert>}
       <div className="adm-grid adm-grid--2">
         <form className="adm-card" onSubmit={saveCompany}>

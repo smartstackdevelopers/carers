@@ -7,14 +7,6 @@ const CATEGORIES = ['Care & Support', 'Senior & Specialist', 'Office & Managemen
 const JOB_TYPES = ['Full-time', 'Part-time', 'Live-in', 'Nights', 'Weekends', 'Flexible'];
 const EXPERIENCE = ['No experience needed', 'Some experience', 'Experienced'];
 const DRIVER = ['Required', 'Preferred', 'Not required'];
-const ACCENTS: [string, string][] = [
-  ['var(--indigo)', 'Indigo'],
-  ['var(--teal)', 'Teal'],
-  ['var(--magenta)', 'Magenta'],
-  ['var(--orange)', 'Orange'],
-  ['var(--sky)', 'Sky'],
-  ['var(--yellow)', 'Yellow'],
-];
 
 interface Form {
   slug: string;
@@ -50,7 +42,7 @@ const EMPTY: Form = {
   driver: DRIVER[1],
   posted: new Date().toISOString().slice(0, 10),
   closing: '',
-  accent: ACCENTS[0][0],
+  accent: '#007b8a',
   summary: '',
   about: '',
   responsibilities: [],
@@ -125,7 +117,7 @@ export default function VacancyEdit() {
         <h1>{isNew ? 'New vacancy' : f.title || 'Edit vacancy'}</h1>
         <div className="adm-actions">
           {!isNew && f.status === 'published' && (
-            <a className="adm-btn" href={`/roles/${f.slug}`} target="_blank" rel="noreferrer">View on website ↗</a>
+            <a className="adm-btn" href={`/jobs/${f.slug}`} target="_blank" rel="noreferrer">View on website ↗</a>
           )}
           <button className="adm-btn adm-btn--primary" disabled={busy}>{busy ? 'Saving…' : 'Save'}</button>
         </div>
@@ -161,7 +153,7 @@ export default function VacancyEdit() {
               <Field label="Posted"><input type="date" required value={f.posted} onChange={(e) => set('posted', e.target.value)} /></Field>
               <Field label="Closing date"><input type="date" value={f.closing} onChange={(e) => set('closing', e.target.value)} /></Field>
             </div>
-            <Field label="Web address" hint={`/roles/${f.slug || 'made-from-the-title'}`}>
+            <Field label="Web address" hint={`/jobs/${f.slug || 'made-from-the-title'}`}>
               <input value={f.slug} pattern="[a-z0-9]+(-[a-z0-9]+)*" placeholder="made from the title" onChange={(e) => set('slug', e.target.value.toLowerCase())} />
             </Field>
           </div>
@@ -187,9 +179,6 @@ export default function VacancyEdit() {
             </Field>
             <Field label="Driver">
               <select value={f.driver} onChange={(e) => set('driver', e.target.value)}>{DRIVER.map((c) => <option key={c}>{c}</option>)}</select>
-            </Field>
-            <Field label="Card colour">
-              <select value={f.accent} onChange={(e) => set('accent', e.target.value)}>{ACCENTS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>
             </Field>
           </div>
         </div>

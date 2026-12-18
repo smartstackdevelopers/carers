@@ -1,7 +1,27 @@
-import { Body, Controller, Delete, Get, HttpCode, Param, ParseUUIDPipe, Patch, Post, Query } from '@nestjs/common';
-import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
+import {
+  BadRequestException,
+  Body,
+  Controller,
+  Delete,
+  Get,
+  HttpCode,
+  Param,
+  ParseUUIDPipe,
+  Patch,
+  Post,
+  Query,
+  StreamableFile,
+  UploadedFile,
+  UseInterceptors,
+} from '@nestjs/common';
+import { FileInterceptor } from '@nestjs/platform-express';
+import { ApiBearerAuth, ApiBody, ApiConsumes, ApiTags } from '@nestjs/swagger';
+import { plainToInstance } from 'class-transformer';
+import { validate } from 'class-validator';
+import { memoryStorage } from 'multer';
 import { CurrentUser, Public, type AuthUser } from '../../common/auth.js';
 import { RateLimit } from '../../common/rate-limit.js';
+import { CV_MAX } from '../../common/validation.js';
 import { ContactService } from './contact.service.js';
 import { JobAlertsService } from './job-alerts.service.js';
 import { ContactDto, MessageQuery, SubscribeDto, SubscriberQuery, UnsubscribeDto, UpdateMessageDto } from './messages.dto.js';
@@ -15,11 +35,38 @@ export class PublicMessagesController {
     private readonly alerts: JobAlertsService,
   ) {}
 
+  /**
+   * JSON (see ContactDto), or multipart/form-data with two parts:
+   *  - `data`: the form answers as JSON
+   *  - `cv`:   optional file (PDF, DOC, DOCX, RTF, TXT, max 5 MB)
+   */
   @RateLimit(5, 60 * 60)
   @Post('contact')
   @HttpCode(201)
-  send(@Body() dto: ContactDto) {
-    return this.contact.create(dto);
+  @ApiConsumes('application/json', 'multipart/form-data')
+  @ApiBody({
+    schema: {
+      type: 'object',
+      properties: { data: { type: 'string', description: 'JSON of ContactDto' }, cv: { type: 'string', format: 'binary' } },
+    },
+  })
+  @UseInterceptors(FileInterceptor('cv', { storage: memoryStorage(), limits: { fileSize: CV_MAX, files: 1, fields: 5 } }))
+  async send(@Body() body: Record<string, unknown>, @UploadedFile() cv?: Express.Multer.File) {
+    let raw: unknown = body;
+    if (typeof body?.data === 'string') {
+      try {
+        raw = JSON.parse(body.data);
+      } catch {
+        throw new BadRequestException('The message could not be read.');
+      }
+    }
+    const dto = plainToInstance(ContactDto, raw);
+    const errors = await validate(dto, { whitelist: true, forbidNonWhitelisted: true });
+    if (errors.length) {
+      const fields = Object.fromEntries(errors.map((e) => [e.property, Object.values(e.constraints ?? {})[0] ?? 'Invalid value']));
+      throw new BadRequestException({ message: 'Please check the highlighted fields.', fields });
+    }
+    return this.contact.create(dto, cv);
   }
 
   @RateLimit(5, 60 * 60)
@@ -52,6 +99,15 @@ export class AdminMessagesController {
   @Get(':id')
   get(@Param('id', ParseUUIDPipe) id: string) {
     return this.contact.get(id);
+  }
+
+  @Get(':id/cv')
+  async cv(@CurrentUser() user: AuthUser, @Param('id', ParseUUIDPipe) id: string) {
+    const { stream, name, mime } = await this.contact.cv(user, id);
+    return new StreamableFile(stream, {
+      type: mime,
+      disposition: `attachment; filename="${name.replace(/[^\w.\- ]/g, '_')}"`,
+    });
   }
 
   @Patch(':id')

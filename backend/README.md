@@ -32,9 +32,10 @@ and for admins: company details & stats, staff accounts and the audit log. The c
 | --- | --- | --- |
 | Vacancies | `GET /api/vacancies`, `GET /api/vacancies/:slug` (published, not past closing date) | `GET/POST/PATCH/DELETE /api/admin/vacancies`, `POST /api/admin/vacancies/:id/duplicate` |
 | Applications | `POST /api/applications` (multipart: `data` JSON + optional `cv`) | list, search & filter, status pipeline, notes & timeline, assign, rating, CV download, CSV export, GDPR delete: `/api/admin/applications` |
-| Contact | `POST /api/contact` | `/api/admin/messages` (status, staff note, delete) |
+| Contact | `POST /api/contact` (JSON, or multipart `data` + optional `cv`) | `/api/admin/messages` (status, staff note, delete, `GET :id/cv`) |
 | Job alerts | `POST /api/job-alerts`, `POST /api/job-alerts/unsubscribe` | `/api/admin/subscribers` |
-| Content | `GET /api/site` (roles, FAQs, testimonials, company details, stats in one call) | `/api/admin/faqs`, `/api/admin/testimonials`, `/api/admin/settings/company`, `/api/admin/settings/stats` |
+| Content | `GET /api/site` (roles, FAQs, testimonials, company details, stats and the home page video in one call) | `/api/admin/faqs`, `/api/admin/testimonials`, `/api/admin/settings/company`, `/api/admin/settings/stats` |
+| Home page video | `GET /api/media/:file` (uploaded video, supports Range requests) | `GET/POST/PUT/DELETE /api/admin/settings/home-video` (admins): upload an MP4/WebM (multipart `video`, max 100 MB), set a YouTube/Vimeo/MP4 link, or go back to the default |
 | Staff | `POST /api/auth/login` | `GET /api/auth/me`, `POST /api/auth/change-password`, `/api/admin/staff` (admins), `/api/admin/dashboard`, `/api/admin/audit-log` (admins) |
 
 Full request/response shapes are in Swagger at `/docs`.
@@ -44,7 +45,8 @@ Every change is written to the application's timeline and to the audit log.
 
 ### Roles
 
-- **admin**: everything, including staff accounts, company details/stats and the audit log.
+- **admin** (shown as "Super admin" in the dashboard): everything, including staff accounts, company details/stats,
+  the home page video and the audit log.
 - **recruiter**: vacancies, applications, messages, subscribers, FAQs and testimonials.
 
 ## Security and privacy
@@ -53,6 +55,8 @@ Every change is written to the application's timeline and to the audit log.
 - CVs: PDF/DOC/DOCX/RTF/TXT, max 5 MB, file signature checked, stored outside the web root in `UPLOAD_DIR/cvs`
   with random names; only signed-in staff can download them, and each download is audited.
 - Deleting an application removes its CV file too (right to erasure).
+- Home page videos: MP4/WebM only, file signature checked, stored in `UPLOAD_DIR/media` under random names; the old file
+  is deleted when the video is replaced or reset.
 - Passwords hashed with bcrypt; tokens stop working at once when a password, role or active flag changes.
 - Rate limits on login and the public forms; hidden "website" field catches simple spam bots.
 - Helmet headers, CORS limited to `CORS_ORIGINS`, CSV export protected against formula injection.
