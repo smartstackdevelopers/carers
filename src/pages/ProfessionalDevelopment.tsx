@@ -1,18 +1,13 @@
 import { ContactForm, EMAIL, NAME, PHONE } from '../components/ContactForm';
-import { Button, Section, usePageTitle } from '../components/ui';
+import { Icon } from '../components/Icon';
+import { AccordionItem, Button, Section, usePageTitle } from '../components/ui';
 import { COURSES } from '../data/courses';
+import { AUDIENCES, COMPARISON, CRITERIA, FAQS, STEPS } from '../data/cpd';
 import { COMPANY, IMAGES, img } from '../data/site';
-
-const STEPS = [
-  ['01 — Apply Below', "Complete the application form with the course or courses you want. We'll take it from there."],
-  ['02 — Receive Payment Link', "We'll send you a secure payment link — straightforward, no unnecessary steps."],
-  ['03 — Confirm Payment', 'Share your proof of payment. A screenshot or confirmation email works perfectly.'],
-  ['04 — Get Your Login', "Your login details land in your inbox. You're in — start learning straight away."],
-  ['05 — Earn Your Certificate', "Complete your course. We'll issue your certificate by email. Carry it with pride."],
-];
 
 export default function ProfessionalDevelopment() {
   usePageTitle('Professional Development');
+  const { body, providerNumber } = COMPANY.cpd;
   return (
     <>
       <Section>
@@ -25,7 +20,7 @@ export default function ProfessionalDevelopment() {
           <div>
             <h2>The best carers never stop learning.</h2>
             <p className="lead">
-              Flexible, accredited online training built for social care professionals who are serious about their craft — and the people
+              Flexible, CPD accredited online training built for social care professionals who are serious about their craft — and the people
               they look after.
               <br />
               The best carers never stop learning.
@@ -40,12 +35,13 @@ export default function ProfessionalDevelopment() {
               commitment to the people in your care.
             </p>
             <ul className="checks">
-              <li>✓ Certified in high-demand social care topics</li>
+              <li>✓ CPD accredited, so your learning hours and certificate count</li>
               <li>✓ Learn at your own pace, from anywhere in the UK</li>
               <li>✓ Certificates recognised by care employers nationwide</li>
               <li>✓ Backed by 25 years of frontline expertise</li>
               <li>✓ Enhance your CV and land roles faster</li>
             </ul>
+            <Button to="#criteria">See the CPD criteria</Button>
           </div>
           <div>
             <h2>Pricing</h2>
@@ -69,20 +65,111 @@ export default function ProfessionalDevelopment() {
       </Section>
 
       <Section tone="mist">
-        <h2 className="section-title">Five straightforward steps. No faff.</h2>
-        <div className="steps-list">
-          <h4 className="sub">How it Works</h4>
-          <p>From application to certificate — we make the process as clean and simple as the care you deliver.</p>
-          {STEPS.map(([title, text]) => (
-            <div key={title}>
-              <h4 className="sub sub--sm">{title}</h4>
-              <p>{text}</p>
+        <div className="cpd-proof">
+          <div>
+            <h2 className="section-title section-title--left cpd-title">Anyone can create a course. Few can prove its quality.</h2>
+            <p>
+              Anyone can put a course online and call it CPD. A CPD accredited course has been reviewed by an independent body, against set
+              standards, before it can carry the mark.
+            </p>
+            <p>
+              For you, that means learning your employer, your inspector and your regulator can trust — and hours that really count towards
+              your CPD record.
+            </p>
+            <div className="cpd-badge">
+              <svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M32 6 10 14v16c0 14 9.4 24.4 22 28 12.6-3.6 22-14 22-28V14L32 6Z" />
+                <path d="m22 32 7 7 13-14" />
+              </svg>
+              <div>
+                <strong>CPD accredited</strong>
+                <span>{body ? `Accredited by ${body}` : 'Independently reviewed against CPD standards'}</span>
+                {providerNumber && <span>Provider number: {providerNumber}</span>}
+              </div>
             </div>
-          ))}
+          </div>
+
+          <div className="cpd-compare-wrap">
+            <h3 className="sub sub--sm">Self-declared quality, or independently verified?</h3>
+            <table className="cpd-compare">
+              <caption className="sr-only">What a self-declared course and an independently verified CPD course each guarantee</caption>
+              <thead>
+                <tr>
+                  <th scope="col">What to look for</th>
+                  <th scope="col">Self-declared</th>
+                  <th scope="col">CPD accredited</th>
+                </tr>
+              </thead>
+              <tbody>
+                {COMPARISON.map((point) => (
+                  <tr key={point}>
+                    <th scope="row">{point}</th>
+                    <td>Not guaranteed</td>
+                    <td className="cpd-compare__yes">
+                      <Icon name="check" size={18} aria-hidden="true" />
+                      <span>Yes</span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       </Section>
 
+      <Section id="criteria">
+        <h2 className="section-title">The criteria every one of our courses meets.</h2>
+        {CRITERIA.map((g) => (
+          <div key={g.group} className="criteria-group">
+            <div className="criteria-group__head">
+              <h3>{g.group}</h3>
+              <p>{g.intro}</p>
+            </div>
+            <ul className="cpd-cards cpd-cards--3">
+              {g.items.map((c) => (
+                <li key={c.title} className="criterion">
+                  <span className="criterion__tick">
+                    <Icon name="check" size={18} aria-hidden="true" />
+                  </span>
+                  <h4>{c.title}</h4>
+                  <p>{c.text}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </Section>
+
+      <Section tone="mist">
+        <h2 className="section-title">Who is our CPD training for?</h2>
+        <ul className="cpd-cards cpd-cards--4">
+          {AUDIENCES.map((a) => (
+            <li key={a.title} className="criterion">
+              <h4>{a.title}</h4>
+              <p>{a.text}</p>
+            </li>
+          ))}
+        </ul>
+        <p className="center cpd-cta">
+          <Button to="#apply-for-a-course" solid>
+            Apply for a Course
+          </Button>
+        </p>
+      </Section>
+
       <Section>
+        <h2 className="section-title">Three steps to your CPD certificate.</h2>
+        <ol className="cpd-steps">
+          {STEPS.map((s) => (
+            <li key={s.title} className="cpd-step">
+              <h4>{s.title}</h4>
+              <p>{s.text}</p>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      <Section tone="mist">
         <h2 className="section-title">Our most popular courses</h2>
         <div className="grid grid--3 courses">
           {COURSES.map((c) => (
@@ -90,6 +177,17 @@ export default function ProfessionalDevelopment() {
               <h4 className="sub">{c.title}</h4>
               <p>{c.text}</p>
             </div>
+          ))}
+        </div>
+      </Section>
+
+      <Section>
+        <h2 className="section-title">CPD, clearly explained.</h2>
+        <div className="accordion">
+          {FAQS.map((f) => (
+            <AccordionItem key={f.q} title={f.q}>
+              <p>{f.a}</p>
+            </AccordionItem>
           ))}
         </div>
       </Section>

@@ -16,6 +16,11 @@ export const COMPANY = {
   recruitLineHref: 'tel:+447523995106',
   clientTeamHref: 'tel:+442080500051',
   recruiterHref: 'tel:+442080500015',
+  /**
+   * CPD accreditation shown on the Professional Development page.
+   * Fill in the accrediting body (e.g. "The CPD Certification Service") and the provider number.
+   */
+  cpd: { body: '', providerNumber: '' },
   whatsapp: 'https://wa.me/447523995106',
   whatsappChannel: 'https://whatsapp.com/channel/0029VbBC9LTCMY0FObi0io1L',
   hours: [
