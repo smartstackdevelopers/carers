@@ -157,7 +157,7 @@ export default function JobDetail() {
           <p>
             <strong>Fill in the form and attach your CV.</strong>
           </p>
-          <p>A member of the PST team will be in touch to talk it through — we aim to respond to all applications within one business day.</p>
+          <p>A member of the Smart Care team will be in touch to talk it through — we aim to respond to all applications within one business day.</p>
         </div>
         <ContactForm
           heading={`${role.title} – ${role.location}`}

@@ -18,7 +18,7 @@ function useFields(initial: Values) {
   return { values, errors, setErrors, set };
 }
 
-/** Sign in for PST staff accounts; opens the staff dashboard. */
+/** Sign in for Smart Care staff accounts; opens the staff dashboard. */
 export function SignIn() {
   usePageTitle('Sign in');
   const navigate = useNavigate();
@@ -72,7 +72,7 @@ export function SignIn() {
             Reset password
           </button>
         </p>
-        {reset && <p role="status">To reset your password, please ask a PST Group administrator. They can set a new one for you in the staff dashboard.</p>}
+        {reset && <p role="status">To reset your password, please ask a Smart Care administrator. They can set a new one for you in the staff dashboard.</p>}
         <p style={{ marginTop: 56 }}>
           Not a member? <Link to="/create-account">Create account.</Link>
         </p>
@@ -132,7 +132,7 @@ export function CreateAccount() {
       {state === 'done' ? (
         <div role="status">
           <p className="form__thanks">Thank you!</p>
-          <p className="account__intro">Your request has been sent. A member of the PST team will be in touch within one business day.</p>
+          <p className="account__intro">Your request has been sent. A member of the Smart Care team will be in touch within one business day.</p>
         </div>
       ) : (
         <form className="form" onSubmit={submit} noValidate>

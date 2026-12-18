@@ -139,7 +139,7 @@ export default function Jobs() {
           <div>
             <h2>It's what happens when you do right by your people.</h2>
             <p className="proof__num">95%</p>
-            <p>of our registered candidates have referred friends and colleagues to PST Group. That's not a marketing claim.</p>
+            <p>of our registered candidates have referred friends and colleagues to Smart Care. That's not a marketing claim.</p>
             <p>Not sure if you're ready to register? Give us a call. We'll tell you honestly what you need and how to get there.</p>
             <Button href={COMPANY.recruitLineHref}>Call</Button>
           </div>
@@ -157,7 +157,7 @@ export default function Jobs() {
               <strong>Don't see the right job? Fill in the form and attach your CV.</strong>
             </p>
             <p>
-              A member of the PST team will be in touch to talk through the right roles for you — a real conversation, not an automated
+              A member of the Smart Care team will be in touch to talk through the right roles for you — a real conversation, not an automated
               response.
             </p>
             <p>We aim to respond to all applications within one business day.</p>

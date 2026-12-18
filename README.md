@@ -1,6 +1,6 @@
-# PST Group – Social Care Recruitment website
+# Smart Care – Social Care Recruitment website
 
-A simple website for PST Group, built to match the design of https://pstgroup.uk.com.
+A simple website for Smart Care, a social care recruitment agency.
 The API (NestJS + PostgreSQL) lives in [`backend/`](backend/README.md). It stores the messages sent through the website's
 forms (with an optional CV), job alert sign-ups and vacancies, and runs the staff dashboard at `/admin`.
 
@@ -16,7 +16,7 @@ npm run typecheck
 ```
 
 On start-up the site loads live vacancies and the home page video from `GET /api/site` (`src/api.ts`). If the API cannot
-be reached it uses the built-in roles in `src/data/roles.ts` and PST Group's own video. The forms need the API to be running.
+be reached it uses the built-in roles in `src/data/roles.ts` and the default video. The forms need the API to be running.
 
 ## Stack
 
@@ -33,7 +33,7 @@ Fonts: Raleway and Source Sans 3 from Google Fonts (`index.html`).
 | `/how-to-apply` | What we expect, requirements, application form with CV |
 | `/jobs` | Job openings with search and filters (location, type of work), and the "Join Our Team" form with CV |
 | `/jobs/:slug` | One job: pay, hours, duties, requirements, job summary and an apply form with CV |
-| `/our-clients` | For care providers: features, PST app, how it works, specialisms |
+| `/our-clients` | For care providers: features, Smart Care app, how it works, specialisms |
 | `/sign-in`, `/create-account` | Staff sign-in (opens the dashboard) and account requests |
 | `/privacy-policy`, `/modern-slavery-statement`, `/terms-and-conditions` | Legal pages |
 
@@ -48,7 +48,7 @@ in **Messages** in the staff dashboard, where staff can also download the CV.
 - Company details, links and images: `src/data/site.ts`
 - Jobs: `src/data/roles.ts` (or **Vacancies** in the staff dashboard, once the API is running)
 - Home page video: **Super admin → Website settings** in the staff dashboard (upload an MP4/WebM up to 100 MB, or paste a
-  YouTube or Vimeo link). Without one, PST Group's own Vimeo film plays.
+  YouTube or Vimeo link). Without one, the default Vimeo film plays.
 - Logo: `public/logo-on-dark.svg` (header) and `public/favicon.svg`
 - Courses: `src/data/courses.ts`
 

@@ -29,7 +29,7 @@ export default function HowToApply() {
   return (
     <>
       <Split image={IMAGES.howToApply} alt="A younger hand gently holding an elderly hand, symbolizing care and support." imageSide="left" className="ha-hero">
-        <p className="eyebrow">Join the PST Group Network</p>
+        <p className="eyebrow">Join the Smart Care Network</p>
         <h1 className="h1">Your next placement starts here.</h1>
         <p>
           We don't just match CVs to job specs. We take the time to understand where you're at, where you want to go, and what kind of work
@@ -43,7 +43,7 @@ export default function HowToApply() {
       <Section tone="mist">
         <h2 className="section-title">Built for care professionals who take their work seriously.</h2>
         <div className="steps-list">
-          <h4 className="sub sub--sm">We place the right people — not just available ones. Register with PST Group and you can expect:</h4>
+          <h4 className="sub sub--sm">We place the right people — not just available ones. Register with Smart Care and you can expect:</h4>
           <ul className="small">
             <li>A confidential consultation to understand your career goals</li>
             <li>A personalised service tailored to your individual needs and preferences</li>
@@ -57,7 +57,7 @@ export default function HowToApply() {
           <p className="small">
             <strong>
               <em>
-                95% of our registered candidates have referred friends and colleagues to PST Group.
+                95% of our registered candidates have referred friends and colleagues to Smart Care.
                 <br />
                 That's the standard we hold ourselves to.
               </em>
@@ -148,7 +148,7 @@ export default function HowToApply() {
               <strong>Fill in the form and attach your CV.</strong>
             </p>
             <p>
-              A member of the PST team will be in touch to talk through the right roles for you, a real conversation, not an automated
+              A member of the Smart Care team will be in touch to talk through the right roles for you, a real conversation, not an automated
               response.
             </p>
             <p>We aim to respond to all applications within one business day.</p>

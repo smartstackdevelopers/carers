@@ -20,7 +20,7 @@ const FEATURES = [
   ],
   [
     'Our app reaches your area, fast',
-    'Every member of staff books shifts through the PST app. That means when you need cover, we can reach a large pool of workers near your service in minutes — not hours.',
+    'Every member of staff books shifts through the Smart Care app. That means when you need cover, we can reach a large pool of workers near your service in minutes — not hours.',
   ],
   [
     'Same faces, every time',
@@ -102,7 +102,7 @@ export default function OurClients() {
         <h2 className="section-title">Reach in minutes. Continuity for the long term.</h2>
         <div className="grid grid--2" style={{ alignItems: 'center' }}>
           <div>
-            <h4 className="sub sub--sm">Continuity of care, built in - The PST APP</h4>
+            <h4 className="sub sub--sm">Continuity of care, built in - The Smart Care APP</h4>
             <p className="small">
               All of our staff book their shifts through our own app. When your service needs cover, we can reach a large pool of experienced
               workers in your area, very quickly — and fill the gap before it becomes a problem.

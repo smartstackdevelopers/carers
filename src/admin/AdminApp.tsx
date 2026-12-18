@@ -20,7 +20,7 @@ const AuditLog = lazy(() => import('./pages/AuditLog'));
 /** Staff dashboard at /admin. */
 export default function AdminApp() {
   useEffect(() => {
-    document.title = 'Staff dashboard | PST Group';
+    document.title = 'Staff dashboard | Smart Care';
     document.documentElement.classList.add('adm-root');
     return () => document.documentElement.classList.remove('adm-root');
   }, []);
@@ -64,9 +64,9 @@ function Login({ from }: { from: string }) {
     <div className="adm-login">
       <form className="adm-card adm-login__card" onSubmit={submit}>
         <div className="adm-brand">
-          <span className="adm-brand__mark">PST</span>
+          <span className="adm-brand__mark">SC</span>
           <div>
-            <strong>PST Group</strong>
+            <strong>Smart Care</strong>
             <small>Staff dashboard</small>
           </div>
         </div>
@@ -111,9 +111,9 @@ function Shell() {
     <div className={`adm ${open ? 'is-open' : ''}`}>
       <aside className="adm-side">
         <div className="adm-brand">
-          <span className="adm-brand__mark">PST</span>
+          <span className="adm-brand__mark">SC</span>
           <div>
-            <strong>PST Group</strong>
+            <strong>Smart Care</strong>
             <small>Recruitment</small>
           </div>
         </div>
@@ -138,7 +138,7 @@ function Shell() {
       <div className="adm-main">
         <header className="adm-top">
           <button className="adm-btn adm-btn--ghost" onClick={() => setOpen((o) => !o)} aria-expanded={open}>Menu</button>
-          <strong>PST Group Recruitment</strong>
+          <strong>Smart Care Recruitment</strong>
         </header>
         <main className="adm-content">
           <Suspense fallback={<p className="adm-muted">Loading…</p>}>

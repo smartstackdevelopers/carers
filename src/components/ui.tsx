@@ -5,7 +5,7 @@ import { Icon } from './Icon';
 
 export function usePageTitle(title: string) {
   useEffect(() => {
-    document.title = title === 'Home' ? 'PST Group | Social Care Recruitment' : `${title} | PST Group`;
+    document.title = title === 'Home' ? 'Smart Care | Social Care Recruitment' : `${title} | Smart Care`;
   }, [title]);
 }
 
@@ -126,7 +126,7 @@ export function Visit({ showPhone = false }: { showPhone?: boolean }) {
   return (
     <div className="visit">
       <div>
-        <h4 className="sub">PST Group</h4>
+        <h4 className="sub">Smart Care</h4>
         <p>{COMPANY.address}</p>
         {showPhone && (
           <p>

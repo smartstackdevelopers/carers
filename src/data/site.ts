@@ -1,7 +1,7 @@
-// Company details, navigation and photos for the PST Group website.
+// Company details, navigation and photos for the Smart Care website.
 
 export const COMPANY = {
-  name: 'PST Group',
+  name: 'Smart Care',
   address: '104 College Road, Third Floor Rear, Harrow, HA1 1BQ',
   addressLines: ['104 College Road', 'Third Floor Rear', 'Harrow, HA1 1BQ', 'United Kingdom'],
   phone: '+44 7710 063944',
@@ -61,14 +61,14 @@ export const FOOTER_NAV = [
 ];
 
 /*
- * Photos are served from the current PST Group website's image service (img1.wsimg.com),
+ * Photos are served from the previous website's image service (img1.wsimg.com),
  * which resizes on request: `${url}/:/rs=w:1200`.
- * - Files under PST/ were uploaded by PST Group (mostly Pexels photos, free to use).
+ * - The files in the first folder are mostly Pexels photos, free to use.
  * - Files under GD/getty and GD/stock are licensed through GoDaddy for use on the GoDaddy site.
  *   Replace them with your own or licensed photos before this site replaces the GoDaddy one.
  */
 const GD = 'https://img1.wsimg.com/isteam';
-const PST = `${GD}/ip/83856e2e-c8cc-461b-95d7-1b0679c96029`;
+const SITE_IMG = `${GD}/ip/83856e2e-c8cc-461b-95d7-1b0679c96029`;
 
 /** Resized photo URL. */
 export const img = (url: string, width: number) => `${url}/:/rs=w:${width}`;
@@ -76,20 +76,20 @@ export const img = (url: string, width: number) => `${url}/:/rs=w:${width}`;
 export const IMAGES = {
   homeVideo: 'https://player.vimeo.com/video/1085618966?h=9f327e4ed9&background=1&autoplay=1&loop=1&muted=1&dnt=1',
   homePoster: 'https://i.vimeocdn.com/video/2017222473-c2d570706af1836459b830c1f249e1985bb78b7d7ee99ba9dd9b80980e0e1548-d_1920x1080',
-  homeWho: `${PST}/pexels-jsme-mila-523821574-18459199.jpg`,
-  homeRoles: `${PST}/pexels-jsme-mila-523821574-18429415.jpg`,
-  whatsapp: `${PST}/whatsapp.webp`,
+  homeWho: `${SITE_IMG}/pexels-jsme-mila-523821574-18459199.jpg`,
+  homeRoles: `${SITE_IMG}/pexels-jsme-mila-523821574-18429415.jpg`,
+  whatsapp: `${SITE_IMG}/whatsapp.webp`,
   employer: `${GD}/stock/pYR4zYn`,
-  professional: `${PST}/pexels-cliff-booth-4058053.jpg`,
-  training: `${PST}/pexels-cottonbro-6964475.jpg`,
+  professional: `${SITE_IMG}/pexels-cliff-booth-4058053.jpg`,
+  training: `${SITE_IMG}/pexels-cottonbro-6964475.jpg`,
   contact: `${GD}/getty/1296176738`,
-  jobs: `${PST}/pexels-jsme-mila-523821574-18459207.jpg`,
+  jobs: `${SITE_IMG}/pexels-jsme-mila-523821574-18459207.jpg`,
   howToApply: `${GD}/stock/4084`,
-  letsTalk: `${PST}/pexels-karola-g-5398936.jpg`,
-  clientsHero: `${PST}/pexels-jsme-mila-523821574-18429308.jpg`,
-  londonCouncils: `${PST}/London_Councils_logo.svg.png`,
-  nhs: `${PST}/nhs-logo-880x4951.jpeg`,
-  app: `${PST}/pexels-antonius-ferret-5253864.jpg`,
+  letsTalk: `${SITE_IMG}/pexels-karola-g-5398936.jpg`,
+  clientsHero: `${SITE_IMG}/pexels-jsme-mila-523821574-18429308.jpg`,
+  londonCouncils: `${SITE_IMG}/London_Councils_logo.svg.png`,
+  nhs: `${SITE_IMG}/nhs-logo-880x4951.jpeg`,
+  app: `${SITE_IMG}/pexels-antonius-ferret-5253864.jpg`,
   modernSlavery: `${GD}/getty/1296601764`,
   areas: {
     mentalHealth: `${GD}/getty/2148483705`,

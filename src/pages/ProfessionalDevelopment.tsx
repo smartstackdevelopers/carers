@@ -26,7 +26,7 @@ export default function ProfessionalDevelopment() {
               The best carers never stop learning.
             </p>
             <p className="small">
-              At PST Group, we've spent 25 years on the frontline of social care recruitment. We know what employers look for, what residents
+              At Smart Care, we've spent 25 years on the frontline of social care recruitment. We know what employers look for, what residents
               need, and what separates a good carer from a great one. Our training courses are built around those realities — practical,
               recognised, and designed to open doors.
             </p>

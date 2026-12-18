@@ -75,7 +75,7 @@ export function HomeVideoCard() {
   };
 
   const reset = async () => {
-    if (!window.confirm('Go back to the original PST Group video?')) return;
+    if (!window.confirm('Go back to the original video?')) return;
     setMsg(null);
     setBusy(true);
     try {
@@ -116,7 +116,7 @@ export function HomeVideoCard() {
                 ? `${current.name} (${mb(current.size)}, uploaded)`
                 : current?.type === 'link'
                   ? current.url
-                  : 'The original PST Group video'}
+                  : 'The original video'}
           </p>
           {current && (
             <button type="button" className="adm-btn adm-btn--small adm-btn--danger" onClick={reset} disabled={busy}>

@@ -109,7 +109,7 @@ export default function Messages() {
                   {fmtDate(open.created_at, true)}
                 </p>
                 <dl className="adm-dl" style={{ marginBottom: '1rem' }}>
-                  <dt>Email</dt><dd><a href={`mailto:${open.email}?subject=${encodeURIComponent('Your message to PST Group')}`}>{open.email}</a></dd>
+                  <dt>Email</dt><dd><a href={`mailto:${open.email}?subject=${encodeURIComponent('Your message to Smart Care')}`}>{open.email}</a></dd>
                   <dt>Phone</dt><dd>{open.phone ? <a href={`tel:${open.phone.replace(/\s/g, '')}`}>{open.phone}</a> : '–'}</dd>
                   <dt>CV</dt>
                   <dd>

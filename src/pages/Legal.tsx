@@ -8,16 +8,16 @@ export function PrivacyPolicy() {
     <Section>
       <article className="legal">
         <h1>PRIVACY POLICY</h1>
-        <h2>PST Group Privacy Policy</h2>
+        <h2>Smart Care Privacy Policy</h2>
         <p>
-          This privacy policy sets out how PST Group uses and protects any information that you give PST Group when you use this website. PST
-          Group may change this policy from time to time by updating this page. You should check this page from time to time to ensure that
+          This privacy policy sets out how Smart Care uses and protects any information that you give Smart Care when you use this website. Smart
+          Care may change this policy from time to time by updating this page. You should check this page from time to time to ensure that
           you are happy with any changes.
         </p>
 
         <h2>Who is the controller of the data that you provide to us?</h2>
         <p>
-          PST Group Limited is registered as a data controller in the United Kingdom for the purposes of the Data Protection Act 2018. We
+          Smart Care Limited is registered as a data controller in the United Kingdom for the purposes of the Data Protection Act 2018. We
           ensure that the data you supply to us is processed fairly and lawfully, and with skill and care and used only for the purposes set
           out in this policy.
         </p>
@@ -100,7 +100,7 @@ export function PrivacyPolicy() {
           You may request details of personal information which we hold about you under the Data Protection Act 2018. If you would like a copy
           of the information held on you please write to:
         </p>
-        <p>PST Group LTD, 132-134 College Road, Harrow, HA1 1BQ</p>
+        <p>Smart Care LTD, 132-134 College Road, Harrow, HA1 1BQ</p>
         <p>
           If at any point you believe the information we process on you is incorrect you may request to see this information and even have it
           corrected or deleted. If you wish to raise a complaint on how we have handled your personal data, you can contact our Data
@@ -165,7 +165,7 @@ export function ModernSlavery() {
           exploit them for personal or commercial gain.
         </p>
         <p>
-          <strong>PST Group Limited</strong> operates as an Employment Business and we are fully aware of the risks involved in the supply of
+          <strong>Smart Care Limited</strong> operates as an Employment Business and we are fully aware of the risks involved in the supply of
           Temporary Labour.
         </p>
         <p>
@@ -214,7 +214,7 @@ export function ModernSlavery() {
           <li>Protect whistle blowers.</li>
         </ul>
         <p>
-          This statement was approved by the Directors of <strong>PST Group</strong> on 01/04/2024 and is made pursuant to the Modern Slavery
+          This statement was approved by the Directors of <strong>Smart Care</strong> on 01/04/2024 and is made pursuant to the Modern Slavery
           Act 2015. This is reviewed annually.
         </p>
       </article>
@@ -222,7 +222,7 @@ export function ModernSlavery() {
   );
 }
 
-/** The sample site has no terms yet; this page holds the place until PST Group supplies them. */
+/** The sample site has no terms yet; this page holds the place until Smart Care supplies them. */
 export function Terms() {
   usePageTitle('Terms and Conditions');
   return (

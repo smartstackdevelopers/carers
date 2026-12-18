@@ -16,7 +16,7 @@
       "closing": "2027-03-31",
       "accent": "#007b8a",
       "summary": "Support adults with learning disabilities, autism or mental health needs to live as independently as possible in Hythe.",
-      "about": "We’re looking for a caring, reliable Support Worker to join one of our partner services in Hythe. You’ll support adults with a range of needs — including learning disabilities, autism and mental health — to live full, independent lives at home and in their community.\n\nYou’ll be placed through PST Group, so the same consultant will support you from your first conversation to your hundredth shift.",
+      "about": "We’re looking for a caring, reliable Support Worker to join one of our partner services in Hythe. You’ll support adults with a range of needs — including learning disabilities, autism and mental health — to live full, independent lives at home and in their community.\n\nYou’ll be placed through Smart Care, so the same consultant will support you from your first conversation to your hundredth shift.",
       "responsibilities": [
         "Support people with personal care, meals and medication, following each person’s care plan",
         "Help people take part in activities, appointments and community life",
@@ -61,7 +61,7 @@
       "closing": "2027-03-31",
       "accent": "#007b8a",
       "summary": "Support adults with learning disabilities, autism or mental health needs to live as independently as possible in Gloucester.",
-      "about": "We’re looking for a caring, reliable Support Worker to join one of our partner services in Gloucester. You’ll support adults with a range of needs — including learning disabilities, autism and mental health — to live full, independent lives at home and in their community.\n\nYou’ll be placed through PST Group, so the same consultant will support you from your first conversation to your hundredth shift.",
+      "about": "We’re looking for a caring, reliable Support Worker to join one of our partner services in Gloucester. You’ll support adults with a range of needs — including learning disabilities, autism and mental health — to live full, independent lives at home and in their community.\n\nYou’ll be placed through Smart Care, so the same consultant will support you from your first conversation to your hundredth shift.",
       "responsibilities": [
         "Support people with personal care, meals and medication, following each person’s care plan",
         "Help people take part in activities, appointments and community life",
@@ -152,7 +152,7 @@
       "closing": "2027-03-31",
       "accent": "#007b8a",
       "summary": "Support adults with learning disabilities, autism or mental health needs to live as independently as possible in Nottingham NG17.",
-      "about": "We’re looking for a caring, reliable Support Worker to join one of our partner services in Nottingham NG17. You’ll support adults with a range of needs — including learning disabilities, autism and mental health — to live full, independent lives at home and in their community.\n\nYou’ll be placed through PST Group, so the same consultant will support you from your first conversation to your hundredth shift.",
+      "about": "We’re looking for a caring, reliable Support Worker to join one of our partner services in Nottingham NG17. You’ll support adults with a range of needs — including learning disabilities, autism and mental health — to live full, independent lives at home and in their community.\n\nYou’ll be placed through Smart Care, so the same consultant will support you from your first conversation to your hundredth shift.",
       "responsibilities": [
         "Support people with personal care, meals and medication, following each person’s care plan",
         "Help people take part in activities, appointments and community life",
@@ -245,7 +245,7 @@
       "closing": "2027-03-31",
       "accent": "#007b8a",
       "summary": "Support adults with learning disabilities, autism or mental health needs to live as independently as possible in Tonbridge.",
-      "about": "We’re looking for a caring, reliable Support Worker to join one of our partner services in Tonbridge. You’ll support adults with a range of needs — including learning disabilities, autism and mental health — to live full, independent lives at home and in their community.\n\nYou’ll be placed through PST Group, so the same consultant will support you from your first conversation to your hundredth shift.",
+      "about": "We’re looking for a caring, reliable Support Worker to join one of our partner services in Tonbridge. You’ll support adults with a range of needs — including learning disabilities, autism and mental health — to live full, independent lives at home and in their community.\n\nYou’ll be placed through Smart Care, so the same consultant will support you from your first conversation to your hundredth shift.",
       "responsibilities": [
         "Support people with personal care, meals and medication, following each person’s care plan",
         "Help people take part in activities, appointments and community life",
@@ -291,7 +291,7 @@
       "closing": "2027-03-31",
       "accent": "#007b8a",
       "summary": "Support adults with learning disabilities, autism or mental health needs to live as independently as possible in Preston.",
-      "about": "We’re looking for a caring, reliable Support Worker to join one of our partner services in Preston. You’ll support adults with a range of needs — including learning disabilities, autism and mental health — to live full, independent lives at home and in their community.\n\nYou’ll be placed through PST Group, so the same consultant will support you from your first conversation to your hundredth shift.",
+      "about": "We’re looking for a caring, reliable Support Worker to join one of our partner services in Preston. You’ll support adults with a range of needs — including learning disabilities, autism and mental health — to live full, independent lives at home and in their community.\n\nYou’ll be placed through Smart Care, so the same consultant will support you from your first conversation to your hundredth shift.",
       "responsibilities": [
         "Support people with personal care, meals and medication, following each person’s care plan",
         "Help people take part in activities, appointments and community life",
@@ -336,7 +336,7 @@
       "closing": "2027-03-31",
       "accent": "#007b8a",
       "summary": "Support adults with learning disabilities, autism or mental health needs to live as independently as possible in Blackburn.",
-      "about": "We’re looking for a caring, reliable Support Worker to join one of our partner services in Blackburn. You’ll support adults with a range of needs — including learning disabilities, autism and mental health — to live full, independent lives at home and in their community.\n\nYou’ll be placed through PST Group, so the same consultant will support you from your first conversation to your hundredth shift.",
+      "about": "We’re looking for a caring, reliable Support Worker to join one of our partner services in Blackburn. You’ll support adults with a range of needs — including learning disabilities, autism and mental health — to live full, independent lives at home and in their community.\n\nYou’ll be placed through Smart Care, so the same consultant will support you from your first conversation to your hundredth shift.",
       "responsibilities": [
         "Support people with personal care, meals and medication, following each person’s care plan",
         "Help people take part in activities, appointments and community life",
@@ -366,13 +366,13 @@
     }
   ],
   "company": {
-    "name": "PST Group",
-    "short": "PST Group",
+    "name": "Smart Care",
+    "short": "Smart Care",
     "phone": "+44 7710 063944",
     "phoneHref": "tel:+447710063944",
     "email": "jobs@pstgroup.uk.com",
     "address": [
-      "PST Group",
+      "Smart Care",
       "104 College Road, Third Floor Rear",
       "Harrow, HA1 1BQ",
       "United Kingdom"

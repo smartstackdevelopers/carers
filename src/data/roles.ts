@@ -28,8 +28,8 @@ export interface Role {
   perks: string[];
 }
 
-/** What every PST Group candidate gets (from the Jobs page). */
-const PST_PERKS = [
+/** What every Smart Care candidate gets (from the Jobs page). */
+const PERKS = [
   'Consistent, same-person consultant support throughout',
   'Help getting placement-ready if your certificates need updating',
   '24/7 team availability — we don’t disappear after 5pm',
@@ -50,7 +50,7 @@ const TEMPLATES: Record<string, (location: string) => Pick<Role, 'summary' | 'ab
     about:
       `We’re looking for a caring, reliable Support Worker to join one of our partner services in ${location}. ` +
       'You’ll support adults with a range of needs — including learning disabilities, autism and mental health — to live full, independent lives at home and in their community.\n\n' +
-      'You’ll be placed through PST Group, so the same consultant will support you from your first conversation to your hundredth shift.',
+      'You’ll be placed through Smart Care, so the same consultant will support you from your first conversation to your hundredth shift.',
     responsibilities: [
       'Support people with personal care, meals and medication, following each person’s care plan',
       'Help people take part in activities, appointments and community life',
@@ -137,7 +137,7 @@ const role = (
     accent: '#007b8a',
     ...t,
     requirements: driver === 'Required' ? [...t.requirements, DRIVING] : t.requirements,
-    perks: [`${pay} — clearly stated upfront`, hours, ...(types.includes('Live-in') ? ['Accommodation in your client’s home while you work'] : []), ...PST_PERKS],
+    perks: [`${pay} — clearly stated upfront`, hours, ...(types.includes('Live-in') ? ['Accommodation in your client’s home while you work'] : []), ...PERKS],
   };
 };
 

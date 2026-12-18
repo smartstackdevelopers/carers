@@ -19,20 +19,20 @@ export function Footer() {
         <ul className="social">
           {COMPANY.social.map((s) => (
             <li key={s.name}>
-              <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`PST Group on ${s.name}`}>
+              <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`Smart Care on ${s.name}`}>
                 <BrandIcon name={s.name} />
               </a>
             </li>
           ))}
         </ul>
 
-        <p className="footer-name">PST GROUP</p>
+        <p className="footer-name">SMART CARE</p>
         <p>{COMPANY.address}</p>
         <p>
           <a href={COMPANY.phoneHref}>{COMPANY.phone}</a> <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
         </p>
 
-        <p className="copyright">Copyright © {new Date().getFullYear()} PST Group - All Rights Reserved.</p>
+        <p className="copyright">Copyright © {new Date().getFullYear()} Smart Care - All Rights Reserved.</p>
       </div>
     </footer>
   );

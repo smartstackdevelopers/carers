@@ -22,7 +22,7 @@ export default function ContactUs() {
         <h2 className="section-title">Real people. Real responses.</h2>
         <div className="narrow">
           <h4 className="sub sub--sm">
-            We're a team, not a ticket system. When you contact PST Group, someone who knows the social care sector answers.
+            We're a team, not a ticket system. When you contact Smart Care, someone who knows the social care sector answers.
           </h4>
           <p className="small">
             <strong>Out of Hours Cover</strong>
@@ -57,7 +57,7 @@ export default function ContactUs() {
           Send us a message
         </h2>
         <p className="center lead" style={{ marginBottom: 40 }}>
-          Fill in the form below and a member of the PST team will be in touch within one business day.
+          Fill in the form below and a member of the Smart Care team will be in touch within one business day.
         </p>
         <ContactForm subject="Website message (Contact Us page)" fields={[NAME, EMAIL, { ...MESSAGE, required: true }]} />
 

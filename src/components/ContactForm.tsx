@@ -161,7 +161,7 @@ export function ContactForm({
       <div className="form form--done" role="status">
         {heading && <h4 className="form__heading">{heading}</h4>}
         <p className="form__thanks">Thank you!</p>
-        <p>Your message has been sent. A member of the PST team will be in touch within one business day.</p>
+        <p>Your message has been sent. A member of the Smart Care team will be in touch within one business day.</p>
       </div>
     );
 

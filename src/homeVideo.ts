@@ -3,7 +3,7 @@ import { IMAGES } from './data/site';
 /** What the super admin chose in the dashboard (Website settings → Home page video). */
 export type HomeVideo = { type: 'file'; src: string; mime: string } | { type: 'link'; url: string };
 
-/** Filled from /api/site before the first render (src/api.ts). null: PST Group's own video. */
+/** Filled from /api/site before the first render (src/api.ts). null: the default video. */
 export const HOME_VIDEO: { current: HomeVideo | null } = { current: null };
 
 /** How to play it: an embedded player (YouTube, Vimeo) or a plain <video> file. */

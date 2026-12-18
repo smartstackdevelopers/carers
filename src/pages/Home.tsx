@@ -88,7 +88,7 @@ function useReducedMotion() {
 export default function Home() {
   usePageTitle('Home');
   const reduced = useReducedMotion();
-  // Chosen by the super admin in the dashboard; PST Group's own film when nothing is set.
+  // Chosen by the super admin in the dashboard; the default film when nothing is set.
   const video = videoSource(HOME_VIDEO.current, API_URL);
 
   return (
@@ -119,7 +119,7 @@ export default function Home() {
         <h2 className="section-title">The right person. Every time.</h2>
         <h4 className="sub">WHO ARE WE</h4>
         <p>
-          PST Group is a Social Care recruitment specialist built on a simple standard: every person we place is the right person. Not close
+          Smart Care is a Social Care recruitment specialist built on a simple standard: every person we place is the right person. Not close
           enough. Not available at short notice. Right — in skill, experience, and fit for the people they will be supporting.
         </p>
         <p>
@@ -135,7 +135,7 @@ export default function Home() {
           CARE IS THE PRODUCT
         </h4>
         <p>
-          We built PST Group on one belief: the quality of care depends entirely on the quality of the person delivering it. That means
+          We built Smart Care on one belief: the quality of care depends entirely on the quality of the person delivering it. That means
           recruitment is never just an administrative function. It is a clinical decision.
         </p>
         <p>
