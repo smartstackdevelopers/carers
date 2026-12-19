@@ -4,7 +4,7 @@ import { ContactForm, EMAIL, MESSAGE, NAME, PHONE } from '../components/ContactF
 import { Icon } from '../components/Icon';
 import { JobCard } from '../components/JobCard';
 import { Button, NextStep, Section, usePageTitle } from '../components/ui';
-import { ROLES, type JobType } from '../data/roles';
+import { CATEGORY_ORDER, ROLES, type JobType } from '../data/roles';
 import { COMPANY, IMAGES, img } from '../data/site';
 
 const TYPE_ORDER: JobType[] = ['Full-time', 'Part-time', 'Live-in', 'Nights', 'Weekends', 'Flexible'];
@@ -15,18 +15,26 @@ export default function Jobs() {
   const q = params.get('q') ?? '';
   const where = params.get('location') ?? '';
   const type = params.get('type') ?? '';
+  const area = params.get('area') ?? '';
 
   const locations = useMemo(() => [...new Set(ROLES.map((r) => r.location))].sort(), []);
   const types = useMemo(() => TYPE_ORDER.filter((t) => ROLES.some((r) => r.types.includes(t))), []);
+  const areas = useMemo(
+    () => CATEGORY_ORDER.map((c) => ({ name: c, count: ROLES.filter((r) => r.category === c).length })).filter((a) => a.count > 0),
+    [],
+  );
 
   const words = q.toLowerCase().split(/\s+/).filter(Boolean);
   const results = ROLES.filter((r) => {
-    const text = `${r.title} ${r.location} ${r.summary} ${r.types.join(' ')} ${r.pay}`.toLowerCase();
+    const text = `${r.title} ${r.category} ${r.location} ${r.summary} ${r.types.join(' ')} ${r.pay}`.toLowerCase();
     return (
-      words.every((w) => text.includes(w)) && (!where || r.location === where) && (!type || r.types.includes(type as JobType))
+      words.every((w) => text.includes(w)) &&
+      (!where || r.location === where) &&
+      (!type || r.types.includes(type as JobType)) &&
+      (!area || r.category === area)
     );
   });
-  const filtered = Boolean(q || where || type);
+  const filtered = Boolean(q || where || type || area);
 
   // Starts from the address bar, not this render's copy, so quick changes never undo each other.
   const update = (key: string, value: string) => {
@@ -46,8 +54,8 @@ export default function Jobs() {
           <img src={img(IMAGES.jobs, 2000)} alt="Two women and an elderly lady sitting and chatting around a table in a cozy room." />
         </div>
         <p>
-          We place care professionals with employers who take their responsibility seriously. These aren't just shifts — they're opportunities
-          to do the work you trained for, with people who need you.
+          We place care and cleaning professionals with employers who take their responsibility seriously. These aren't just shifts — they're
+          opportunities to do the work you trained for, with people who need you.
         </p>
         <div className="jobs-hero__actions">
           <Button to="#openings" solid>
@@ -59,6 +67,25 @@ export default function Jobs() {
 
       <Section tone="mist" id="openings" className="openings">
         <h2 className="section-title">Roles we're hiring for right now.</h2>
+
+        {areas.length > 1 && (
+          <div className="job-areas" role="group" aria-label="Job area">
+            <button type="button" className={!area ? 'is-active' : ''} aria-pressed={!area} onClick={() => update('area', '')}>
+              All jobs <span>{ROLES.length}</span>
+            </button>
+            {areas.map((a) => (
+              <button
+                key={a.name}
+                type="button"
+                className={area === a.name ? 'is-active' : ''}
+                aria-pressed={area === a.name}
+                onClick={() => update('area', a.name)}
+              >
+                {a.name} <span>{a.count}</span>
+              </button>
+            ))}
+          </div>
+        )}
 
         <form className="job-filters" role="search" aria-label="Search jobs" onSubmit={(e) => e.preventDefault()}>
           <div className="job-filter job-filter--q">

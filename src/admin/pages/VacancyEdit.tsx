@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useAuth } from '../auth';
 import { Alert, cleanLines, errorText, Field, LinesField, Loading } from '../ui';
 
-const CATEGORIES = ['Care & Support', 'Senior & Specialist', 'Office & Management'];
+const CATEGORIES = ['Care & Support', 'Senior & Specialist', 'Office & Management', 'Cleaning'];
 const JOB_TYPES = ['Full-time', 'Part-time', 'Live-in', 'Nights', 'Weekends', 'Flexible'];
 const EXPERIENCE = ['No experience needed', 'Some experience', 'Experienced'];
 const DRIVER = ['Required', 'Preferred', 'Not required'];

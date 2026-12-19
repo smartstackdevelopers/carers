@@ -11,8 +11,8 @@ const FEATURES = [
     "Every professional we place holds a minimum of one year of UK experience in their specialism. We don't send people to learn on your floor.",
   ],
   [
-    'Our own training provider',
-    "We don't just rely on experience — we build on it. Our in-house training keeps already-reliable staff sharp, compliant, and ready for the settings they work in.",
+    'Audit-ready worker files',
+    'Before we supply a carer we hold their enhanced DBS, right to work, two references, ID, Care Certificate or qualification, mandatory training in date and practical competencies signed off where required. No one is supplied until every item is complete and in date.',
   ],
   [
     'Short-notice specialists',
@@ -127,6 +127,16 @@ export default function OurClients() {
               <p className="small">{text}</p>
             </div>
           ))}
+        </div>
+      </Section>
+
+      <Section className="section--tight">
+        <div className="next-step">
+          <div>
+            <h3>Need cleaning staff as well?</h3>
+            <p>We supply checked, trained cleaners to care homes, supported living and private homes.</p>
+          </div>
+          <Button to="/cleaning-services">Cleaning Services</Button>
         </div>
       </Section>
 

@@ -16,7 +16,7 @@ import {
 import { PaginationQuery } from '../../common/pagination.js';
 import { VacancyStatus } from '../../database/entities.js';
 
-export const CATEGORIES = ['Care & Support', 'Senior & Specialist', 'Office & Management'];
+export const CATEGORIES = ['Care & Support', 'Senior & Specialist', 'Office & Management', 'Cleaning'];
 export const JOB_TYPES = ['Full-time', 'Part-time', 'Live-in', 'Nights', 'Weekends', 'Flexible'];
 export const EXPERIENCE_LEVELS = ['No experience needed', 'Some experience', 'Experienced'];
 export const DRIVER_OPTIONS = ['Required', 'Preferred', 'Not required'];

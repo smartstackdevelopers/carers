@@ -4,24 +4,17 @@ import { ContactForm, EMAIL, MESSAGE, NAME, PHONE } from '../components/ContactF
 import { AccordionItem, Button, Section, Split, usePageTitle, Visit } from '../components/ui';
 import { COMPANY, IMAGES, img } from '../data/site';
 
-const CERTIFICATES = [
-  'Manual Handling',
-  'Infection Control',
-  'First Aid',
-  'Fire Safety',
-  'Food Hygiene (carers only)',
-  'Medication Administration',
+const CORE_TRAINING = [
   'Health & Safety',
-  'Life Support',
-  'Equality & Diversity',
-  'Information Governance',
-  'Safeguarding Adults',
-  'Safeguarding Children',
-  'Mental Capacity Act',
-  'Understanding Learning Disabilities',
-  'Autistic Spectrum Disorder',
+  'Fire Safety',
+  'Moving & Handling Objects',
+  'Infection Prevention & Control',
+  'Adult Safeguarding',
+  'Child Safeguarding',
+  'Learning Disability & Autism Awareness',
 ];
 
+const ROLE_TRAINING = ['Basic Life Support / First Aid', 'Assisting & Moving People', 'Food Hygiene', 'Medication Administration'];
 export default function HowToApply() {
   usePageTitle('How to apply');
   const [note, setNote] = useState(false);
@@ -72,7 +65,7 @@ export default function HowToApply() {
         </h2>
         <p className="center narrow" style={{ marginBottom: 56 }}>
           We hold ourselves to a high standard of compliance. That's not bureaucracy for its own sake, it's how we protect the people in care,
-          the employers we work with, and you.
+          the care homes we work with, and you. <strong>No one is placed until every item below is complete and in date.</strong>
         </p>
         <div className="accordion">
           <AccordionItem title="01 - Experience in Care">
@@ -87,25 +80,13 @@ export default function HowToApply() {
               don't have one, we'll guide you through the renewal process.
             </p>
           </AccordionItem>
-          <AccordionItem title="03 - Right to Work in the UK">
+          <AccordionItem title="03 - Identity and Right to Work in the UK">
             <p>
-              We'll need to verify your right to work — a valid passport, visa, or share code. This is a legal requirement and applies to all
-              candidates without exception.
+              We'll need to verify who you are and your right to work — a valid passport, visa, or share code. This is a legal requirement and
+              applies to all candidates without exception.
             </p>
           </AccordionItem>
-          <AccordionItem title="04 - Valid Training Certificates">
-            <p>Before you can be placed, we'll need to confirm you hold up-to-date certificates across the following:</p>
-            <ul>
-              {CERTIFICATES.map((c) => (
-                <li key={c}>{c}</li>
-              ))}
-            </ul>
-            <p>
-              Don't have everything yet? You can complete any missing certificates through our training platform.{' '}
-              <Link to="/professional-development">Visit the Professional Development Page</Link>
-            </p>
-          </AccordionItem>
-          <AccordionItem title="05 - Two References">
+          <AccordionItem title="04 - Two References">
             <p>
               We require two professional references — at least one of which should be from a Social Care setting. References must be
               verifiable and from within the last three years.
@@ -131,7 +112,42 @@ export default function HowToApply() {
               employer.
             </p>
           </AccordionItem>
-          <AccordionItem title="06 - Proof of Address">
+          <AccordionItem title="05 - Care Certificate or Qualification">
+            <p>
+              The Care Certificate is the minimum induction standard new care workers are assessed against. We need to see your Care
+              Certificate or a relevant qualification, such as a Level 2 or Level 3 Diploma in Health and Social Care. If you don't have it
+              yet, talk to us and we'll point you in the right direction.
+            </p>
+          </AccordionItem>
+          <AccordionItem title="06 - Mandatory Training in Date">
+            <p>Before you can be placed, we'll need to confirm you hold up-to-date certificates for the mandatory core:</p>
+            <ul>
+              {CORE_TRAINING.map((c) => (
+                <li key={c}>{c}</li>
+              ))}
+            </ul>
+            <p>And, depending on the role:</p>
+            <ul>
+              {ROLE_TRAINING.map((c) => (
+                <li key={c}>{c}</li>
+              ))}
+            </ul>
+            <p>
+              Most core subjects need refreshing every three years, basic life support every year, and medication competency is reviewed every
+              year. Some care homes ask for annual refreshers, and we follow the stricter requirement.
+            </p>
+            <p>
+              Don't have everything yet? You can complete any missing courses with us.{' '}
+              <Link to="/professional-development">Visit the Professional Development Page</Link>
+            </p>
+          </AccordionItem>
+          <AccordionItem title="07 - Practical Competencies Signed Off">
+            <p>
+              Assisting and moving people, basic life support and medication also need hands-on training and an observed competency check.
+              Online theory alone is not enough. Where your role needs them, we'll confirm they are signed off before you start.
+            </p>
+          </AccordionItem>
+          <AccordionItem title="08 - Proof of Address">
             <p>
               A utility bill, bank statement, or official letter dated within the last three months. Standard requirement — just confirms where
               you're based.

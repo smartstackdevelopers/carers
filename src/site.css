@@ -283,12 +283,13 @@ main:focus {
 .main-nav {
   display: flex;
   align-items: center;
-  gap: clamp(24px, 3.4vw, 68px);
-  margin-right: clamp(24px, 4vw, 96px);
+  gap: clamp(20px, 2.6vw, 68px);
+  margin-right: clamp(16px, 2.4vw, 96px);
 }
 
 .nav-link {
   display: inline-flex;
+  white-space: nowrap;
   align-items: center;
   gap: 6px;
   padding: 6px 0;
@@ -1250,65 +1251,6 @@ main:focus {
   line-height: 1.5;
 }
 
-.cpd-compare-wrap .sub {
-  margin-bottom: 16px;
-}
-.cpd-compare {
-  width: 100%;
-  border-collapse: collapse;
-  background: #fff;
-  border: 1px solid var(--line);
-  font-size: 15px;
-  line-height: 1.45;
-}
-.cpd-compare th,
-.cpd-compare td {
-  padding: 14px 16px;
-  border-bottom: 1px solid var(--line);
-  text-align: left;
-  vertical-align: middle;
-}
-.cpd-compare thead th {
-  background: var(--navy);
-  color: #fff;
-  font-family: var(--font-head);
-  font-size: 13px;
-  letter-spacing: 1.5px;
-  border-bottom: 0;
-}
-.cpd-compare tbody th {
-  font-weight: 600;
-}
-.cpd-compare tbody tr:last-child th,
-.cpd-compare tbody tr:last-child td {
-  border-bottom: 0;
-}
-.cpd-compare thead th {
-  white-space: nowrap;
-}
-.cpd-compare td:nth-child(2) {
-  width: 22%;
-  color: #5d6f78;
-}
-.cpd-compare__yes {
-  width: 22%;
-  color: var(--teal);
-  font-weight: 700;
-}
-.cpd-compare__yes span {
-  margin-left: 6px;
-  vertical-align: middle;
-}
-.cpd-compare__yes svg {
-  display: inline-block;
-  vertical-align: middle;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
 .criteria-group + .criteria-group {
   margin-top: clamp(44px, 6vw, 72px);
 }
@@ -1380,6 +1322,169 @@ main:focus {
   margin: clamp(36px, 5vw, 56px) 0 0;
 }
 
+/* Course cards: refresher and delivery chips */
+.course-card {
+  display: flex;
+  flex-direction: column;
+}
+.course-card p:not(.chips) {
+  flex: 1;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 0 !important;
+}
+.chip {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 30px;
+  background: var(--mist);
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+.chip--practical {
+  background: var(--navy);
+  color: #fff;
+}
+.refresh-list {
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 0;
+}
+.refresh-list li {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.refresh-list strong {
+  display: block;
+  font-size: 15px;
+}
+
+/* Cleaning Services */
+.home-cleaning__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+.svc-hero {
+  text-align: center;
+  padding-block: clamp(72px, 9vw, 120px);
+}
+.svc-hero .h1 {
+  color: #fff;
+  max-width: 900px;
+  margin: 0 auto 24px;
+}
+.svc-hero .lead {
+  max-width: 760px;
+  margin: 0 auto 40px;
+}
+.svc-hero__tag {
+  color: var(--mist);
+  margin-bottom: 16px;
+}
+.svc-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+.svc-trust {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px, 5vw, 72px);
+  max-width: 900px;
+  margin-inline: auto;
+}
+.svc-trust .sub {
+  margin-bottom: 16px;
+}
+
+/* First course */
+.flagship {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+.flagship__tag {
+  text-align: left;
+  margin-bottom: 12px;
+  color: var(--teal);
+}
+.flagship__facts {
+  margin: 0;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--teal);
+}
+.flagship__facts > div {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 16px;
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--line);
+  line-height: 1.55;
+}
+.flagship__facts > div:last-child {
+  border-bottom: 0;
+}
+.flagship__facts dt {
+  font-family: var(--font-head);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+.flagship__facts dd {
+  margin: 0;
+  font-size: 15px;
+}
+
+/* What CPD accreditation is, and is not */
+.cpd-is .sub {
+  margin-bottom: 12px;
+}
+.cpd-list {
+  list-style: none;
+  margin: 0 0 32px;
+  padding: 0;
+}
+.cpd-list li {
+  position: relative;
+  padding: 0 0 12px 32px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.cpd-list li::before {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 22px;
+  text-align: center;
+}
+.cpd-list--yes li::before {
+  content: '✓';
+  background: var(--mist);
+  color: var(--teal);
+}
+.cpd-list--no li::before {
+  content: '✕';
+  background: #f6e4e2;
+  color: var(--error);
+}
+
 .cpd-steps {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1429,7 +1534,9 @@ main:focus {
   }
 }
 @media (max-width: 900px) {
-  .cpd-proof {
+  .cpd-proof,
+  .flagship,
+  .svc-trust {
     grid-template-columns: 1fr;
   }
   .cpd-cards--3 {
@@ -1445,19 +1552,10 @@ main:focus {
   .cpd-cards--4 {
     grid-template-columns: 1fr;
   }
-  .cpd-compare th,
-  .cpd-compare td {
-    padding: 12px 10px;
-    font-size: 14px;
-  }
-  .cpd-compare thead th {
-    white-space: normal;
-    font-size: 12px;
-    letter-spacing: 1px;
-  }
-  .cpd-compare td:nth-child(2),
-  .cpd-compare__yes {
-    width: 22%;
+  .flagship__facts > div {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    padding: 14px 18px;
   }
   .cpd-badge {
     padding: 18px;
@@ -1565,6 +1663,46 @@ main:focus {
 }
 .job-filter__input input {
   padding-left: 46px;
+}
+
+.job-areas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  max-width: 1040px;
+  margin: 0 auto 20px;
+}
+.job-areas button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 6px 20px;
+  border: 1px solid var(--navy);
+  border-radius: 40px;
+  background: #fff;
+  color: var(--navy);
+  font-family: var(--font-head);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+.job-areas button span {
+  padding: 0 8px;
+  border-radius: 20px;
+  background: var(--mist);
+  color: var(--navy);
+  font-size: 12px;
+}
+.job-areas button:hover,
+.job-areas button.is-active {
+  background: var(--navy);
+  color: #fff;
+}
+.job-areas button.is-active span {
+  background: #fff;
 }
 
 .job-count {
@@ -1908,6 +2046,17 @@ main:focus {
 }
 
 /* ---------- Responsive ---------- */
+
+/* Five links plus "More" need about 1180px: below that the menu button takes over. */
+@media (max-width: 1180px) {
+  .main-nav,
+  .header-icons .dropdown {
+    display: none;
+  }
+  .menu-btn {
+    display: inline-grid;
+  }
+}
 
 @media (max-width: 1100px) {
   .main-nav,

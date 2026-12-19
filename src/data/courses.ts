@@ -1,51 +1,91 @@
-/** "Our most popular courses" on the Professional Development page. */
-export const COURSES = [
+/**
+ * The mandatory training we run for the carers we supply to care homes
+ * (the Skills for Care statutory and mandatory training list).
+ */
+export interface Course {
+  title: string;
+  text: string;
+  /** Needs hands-on training and an observed competency check: online theory alone is not enough. */
+  practical: boolean;
+  /** When it needs refreshing. */
+  refresh: string;
+}
+
+const EVERY_3_YEARS = 'Every 3 years';
+
+/** What care homes expect every carer to have. */
+export const CORE_COURSES: Course[] = [
   {
-    title: 'Safeguarding Adults',
-    text: "Protecting vulnerable adults' right to live in safety, free from abuse and neglect. Staff learn to recognise the signs, respond properly, and know exactly when and how to raise a concern.",
+    title: 'Health & Safety',
+    text: 'Keeping people, colleagues and visitors safe at work: risk awareness, safe working and the responsibilities everyone shares.',
+    practical: false,
+    refresh: EVERY_3_YEARS,
   },
   {
-    title: 'Medication Management',
-    text: 'The safe, structured handling of medication — administering and monitoring so each person receives the right type and dose, at the right time, every time.',
+    title: 'Fire Safety',
+    text: 'Preventing fire, raising the alarm and helping people to safety in a setting where many cannot leave unaided.',
+    practical: false,
+    refresh: EVERY_3_YEARS,
   },
   {
-    title: 'Dementia Awareness',
-    text: 'Understanding how dementia affects memory, communication, and behaviour — and how to support people with patience, dignity, and the right approach for each stage.',
+    title: 'Moving & Handling Objects',
+    text: 'Lifting, carrying and moving equipment and supplies safely, protecting staff from the long-term harm of poor technique.',
+    practical: false,
+    refresh: EVERY_3_YEARS,
   },
   {
-    title: 'Equality & Diversity',
-    text: 'Treating every person as an individual, free from discrimination. Staff learn to deliver care that respects difference and upholds the rights of the people they support.',
+    title: 'Infection Prevention & Control',
+    text: 'Stopping the spread of infection through sound everyday practice, protecting the people in care who are most at risk.',
+    practical: false,
+    refresh: EVERY_3_YEARS,
   },
   {
-    title: 'Health & Safety at Work',
-    text: 'The everyday practice of keeping people safe — staff, residents, and visitors alike. Covers risk awareness, safe working, and the responsibilities everyone shares.',
+    title: 'Adult Safeguarding',
+    text: 'Recognising the signs of abuse and neglect, responding to a disclosure and reporting a concern through the right route.',
+    practical: false,
+    refresh: EVERY_3_YEARS,
   },
   {
-    title: 'Communication in Care',
-    text: 'Good care starts with good communication. Staff learn to listen, adapt to different needs, and build the trust that makes everything else possible.',
+    title: 'Child Safeguarding',
+    text: 'Protecting children and young people: spotting the signs, responding properly and knowing who to tell.',
+    practical: false,
+    refresh: EVERY_3_YEARS,
   },
   {
-    title: 'Food Hygiene & Safety',
-    text: 'The safe preparation, handling, and storage of food — protecting people in care, many of whom are more vulnerable to the harm that poor food hygiene can cause.',
-  },
-  {
-    title: 'Fire Safety Awareness',
-    text: 'Knowing how to prevent fire, and what to do if one starts. Staff learn the procedures that keep people safe in a setting where many cannot evacuate unaided.',
-  },
-  {
-    title: 'Infection Control & Prevention',
-    text: 'Stopping the spread of infection through sound everyday practice — protecting the people in care who are most at risk, and the staff who support them.',
-  },
-  {
-    title: 'Mental Capacity Act',
-    text: "Understanding how to support people who may not be able to make certain decisions for themselves. Staff learn to assess capacity properly and act in a person's best interests — always protecting their rights and dignity.",
-  },
-  {
-    title: 'First Aid Awareness',
-    text: "The practical skills to respond when someone is hurt or unwell — recognising what's happening, acting quickly, and knowing your limits until help arrives.",
-  },
-  {
-    title: 'Manual Handling',
-    text: 'Moving and supporting people safely — protecting them from injury and protecting staff from the long-term harm that poor technique can cause.',
+    title: 'Learning Disability & Autism Awareness',
+    text: 'Understanding learning disability and autism, and supporting people with patience, respect and the right approach.',
+    practical: false,
+    refresh: EVERY_3_YEARS,
   },
 ];
+
+/** Added for the role you are placed in. */
+export const ROLE_COURSES: Course[] = [
+  {
+    title: 'Basic Life Support / First Aid',
+    text: 'The practical skills to respond when someone is hurt or collapses: recognising what is happening, acting quickly and knowing your limits until help arrives.',
+    practical: true,
+    refresh: 'Every year',
+  },
+  {
+    title: 'Assisting & Moving People',
+    text: 'Helping people to move, transfer and reposition safely and with dignity, using equipment correctly and protecting both of you from injury.',
+    practical: true,
+    refresh: EVERY_3_YEARS,
+  },
+  {
+    title: 'Food Hygiene',
+    text: 'The safe preparation, handling and storage of food, protecting people in care who are more vulnerable to the harm poor hygiene can cause.',
+    practical: false,
+    refresh: EVERY_3_YEARS,
+  },
+  {
+    title: 'Medication Administration',
+    text: 'Handling, giving and recording medication safely, so each person receives the right medicine, at the right dose, at the right time.',
+    practical: true,
+    refresh: 'Competency reviewed every year',
+  },
+];
+
+/** Everything above, for the site search. */
+export const COURSES: Course[] = [...CORE_COURSES, ...ROLE_COURSES];

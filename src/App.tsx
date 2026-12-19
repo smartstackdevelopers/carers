@@ -9,6 +9,7 @@ const ContactUs = lazy(() => import('./pages/ContactUs'));
 const HowToApply = lazy(() => import('./pages/HowToApply'));
 const Jobs = lazy(() => import('./pages/Jobs'));
 const JobDetail = lazy(() => import('./pages/JobDetail'));
+const CleaningServices = lazy(() => import('./pages/CleaningServices'));
 const OurClients = lazy(() => import('./pages/OurClients'));
 const SignIn = lazy(() => import('./pages/Account').then((m) => ({ default: m.SignIn })));
 const CreateAccount = lazy(() => import('./pages/Account').then((m) => ({ default: m.CreateAccount })));
@@ -94,6 +95,7 @@ export default function App() {
             <Route path="/jobs/:slug" element={<JobDetail />} />
             <Route path="/roles/:slug" element={<JobRedirect />} />
             <Route path="/apply/:slug" element={<JobRedirect hash="#apply" />} />
+            <Route path="/cleaning-services" element={<CleaningServices />} />
             <Route path="/our-clients" element={<OurClients />} />
             <Route path="/sign-in" element={<SignIn />} />
             <Route path="/create-account" element={<CreateAccount />} />

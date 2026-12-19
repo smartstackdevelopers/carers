@@ -71,6 +71,7 @@ const ROLES_WE_COVER = [
   'Deputy Managers',
   'Managers',
   'Drivers',
+  'Cleaners (care homes and domestic)',
 ];
 
 /** The background film plays only for people who have not asked for less motion. */
@@ -233,7 +234,21 @@ export default function Home() {
         </p>
       </Split>
 
-      <WhoAreYou tone="mist" />
+      <Section tone="mist" className="center">
+        <h2 className="section-title">Cleaning staff, too.</h2>
+        <div className="narrow">
+          <p>
+            The same checks, the same training and the same team behind them. We supply cleaners to care homes, supported living and private
+            homes.
+          </p>
+          <div className="home-cleaning__actions">
+            <Button to="/cleaning-services">Cleaning Services</Button>
+            <Button to="/jobs?area=Cleaning">Cleaning jobs</Button>
+          </div>
+        </div>
+      </Section>
+
+      <WhoAreYou tone="paper" />
     </>
   );
 }

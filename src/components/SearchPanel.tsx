@@ -12,7 +12,8 @@ interface Entry {
 
 const PAGES: Entry[] = [
   { title: 'Home', to: '/', text: 'social care recruitment since 1999 who are we specialist areas roles we cover mental health elderly autism' },
-  { title: 'Professional Development', to: '/professional-development', text: 'training courses certificates pricing upskill learning online' },
+  { title: 'Professional Development', to: '/professional-development', text: 'training mandatory courses certificates cpd care certificate upskill learning online refresher' },
+  { title: 'Cleaning Services', to: '/cleaning-services', text: 'cleaning cleaner care home domestic deep clean infection control hygiene enquiry' },
   { title: 'Contact Us', to: '/contact-us', text: 'phone email whatsapp message address hours harrow out of hours emergency cover' },
   { title: 'How to apply', to: '/how-to-apply', text: 'register apply cv dbs right to work references proof of address requirements placement' },
   { title: 'Jobs', to: '/jobs', text: 'vacancies roles hiring support worker carer nurse pay apply' },

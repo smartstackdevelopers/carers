@@ -18,9 +18,10 @@ export const COMPANY = {
   recruiterHref: 'tel:+442080500015',
   /**
    * CPD accreditation shown on the Professional Development page.
-   * Fill in the accrediting body (e.g. "The CPD Certification Service") and the provider number.
+   * Leave `accredited` false until an independent CPD body (e.g. "The CPD Certification Service") has approved a course;
+   * the page then says "built to CPD criteria". Once approved, set it to true and fill in the body and provider number.
    */
-  cpd: { body: '', providerNumber: '' },
+  cpd: { accredited: false, body: '', providerNumber: '' },
   whatsapp: 'https://wa.me/447523995106',
   whatsappChannel: 'https://whatsapp.com/channel/0029VbBC9LTCMY0FObi0io1L',
   hours: [
@@ -42,19 +43,21 @@ export const COMPANY = {
 
 export const NAV = [
   { to: '/', label: 'Home' },
-  { to: '/professional-development', label: 'Professional Development' },
+  { to: '/jobs', label: 'Jobs' },
+  { to: '/cleaning-services', label: 'Cleaning Services' },
+  { to: '/professional-development', label: 'Training' },
   { to: '/contact-us', label: 'Contact Us' },
 ];
 
 /** Links under "More" in the header. */
 export const MORE_NAV = [
   { to: '/how-to-apply', label: 'How to apply' },
-  { to: '/jobs', label: 'Jobs' },
   { to: '/our-clients', label: 'Our Clients' },
 ];
 
 export const FOOTER_NAV = [
   { to: '/jobs', label: 'Jobs' },
+  { to: '/cleaning-services', label: 'Cleaning Services' },
   { to: '/privacy-policy', label: 'Privacy Policy' },
   { to: '/modern-slavery-statement', label: 'Modern Slavery Statement' },
   { to: '/terms-and-conditions', label: 'Terms and Conditions' },

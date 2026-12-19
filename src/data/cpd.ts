@@ -1,111 +1,133 @@
-// Content for the Professional Development page: the CPD criteria every course meets,
-// who the training is for, how it works, and "CPD, clearly explained" (FAQs).
+// Content for the Professional Development page, from the CPD accreditation checklist:
+// the criteria every course is built to, our first course, what CPD accreditation is and is not,
+// who the training is for, how it works, and the FAQs.
 
 export interface Criterion {
   title: string;
   text: string;
 }
 
-/** The criteria, in three groups. */
+/** The ten criteria an independent CPD body assesses, in three groups. */
 export const CRITERIA: { group: string; intro: string; items: Criterion[] }[] = [
   {
     group: 'What you learn',
-    intro: 'Content that is accurate, current and built for real care settings.',
+    intro: 'Content that is planned, accurate and current.',
     items: [
       {
+        title: 'A defined need',
+        text: 'Each course states who it is for (carers supplied to care homes), the gap it fills and the guidance it follows.',
+      },
+      {
         title: 'Clear learning outcomes',
-        text: 'Every course starts by setting out what you will know and be able to do by the end, so you and your employer can see exactly what it covers.',
+        text: 'Three to eight outcomes per course, written as what you will be able to do afterwards, not just the topics covered.',
       },
       {
-        title: 'Up to date with UK law and guidance',
-        text: 'Content follows current UK legislation and guidance, such as the Care Act 2014, the Mental Capacity Act 2005, the CQC fundamental standards and the Care Certificate standards. Courses are reviewed at least once a year, and whenever guidance changes.',
-      },
-      {
-        title: 'Written by people who know the work',
-        text: 'Courses are built with experienced care and training professionals, using real situations from care homes, supported living and home care.',
+        title: 'Current content, honest hours',
+        text: 'A syllabus with timings that add up to the stated CPD hours (usually one CPD credit per hour), current UK guidance and references.',
       },
     ],
   },
   {
     group: 'How you learn',
-    intro: 'Structured, flexible learning that fits around your shifts.',
+    intro: 'Delivery that suits the skill being taught.',
     items: [
       {
-        title: 'Structured learning',
-        text: 'Short, clear sections in plain English, with examples and case studies that show what good practice looks like on shift.',
+        title: 'The right delivery',
+        text: 'Online, classroom or blended, with a record of how engagement and completion are evidenced. Practical skills are taught hands-on and checked in person.',
       },
       {
-        title: 'Honest CPD hours',
-        text: 'Each course states its CPD hours, and the learning matches the time it claims. One CPD point equals one hour of active learning.',
+        title: 'Qualified trainers',
+        text: 'Trainers with documented qualifications, care experience and either a teaching qualification or evidence of being qualified by experience.',
       },
       {
-        title: 'Learn anywhere, at your own pace',
-        text: 'Study online on your phone, tablet or computer, and pick up where you left off. Our team is here if you need help along the way.',
+        title: 'Support and policies',
+        text: 'A complaints policy, equality and accessibility, safeguarding, data protection (GDPR) and insurance, so learners know where they stand.',
       },
     ],
   },
   {
     group: 'Proof of learning',
-    intro: 'Evidence that stands up with employers, inspectors and regulators.',
+    intro: 'Evidence that stands up to a care home audit.',
     items: [
       {
-        title: 'Knowledge check',
-        text: 'Each course ends with a short assessment. You pass it before your certificate is issued, so the certificate shows what you understood, not just what you clicked through.',
+        title: 'Assessment',
+        text: 'A quiz or task with a pass mark (commonly 80%), clear retake rules, and identity and completion checks for online learning.',
       },
       {
-        title: 'CPD certificate',
-        text: 'Your certificate shows your name, the course, the date you completed it, the CPD hours and a unique certificate number.',
+        title: 'Learner feedback',
+        text: 'Every learner can give feedback, and we use it to update the course.',
       },
       {
-        title: 'Ready for your CPD record',
-        text: 'Guidance on recording what you learned and how you will use it, ready for supervision, appraisals and NMC revalidation.',
+        title: 'A proper certificate',
+        text: 'Your name, the course title, the date, the CPD hours, the provider and, once approved, the accreditor and its number. A refresher date is shown where one applies.',
+      },
+      {
+        title: 'Records per worker',
+        text: 'Attendance, assessment results, certificates, the trainer and the version of the materials are kept for each worker, so a care home can audit the file.',
       },
     ],
   },
 ];
 
-/** "Self-declared versus independently verified": what an accredited course guarantees that a self-declared one does not. */
-export const COMPARISON: string[] = [
-  'Learning outcomes written down before you start',
-  'Content checked against current UK guidance',
-  'CPD hours that match the learning',
-  'Knowledge check before the certificate',
-  'Reviewed by an independent CPD body',
-  'A certificate employers and inspectors can trust',
+/** The first course, as set out in its outline. */
+export const FLAGSHIP = {
+  title: 'Adult Safeguarding for Care Home Carers',
+  intro:
+    'Built for carers who cover shifts at short notice in homes they do not know: what to look for, how to respond to a disclosure, and who to report it to.',
+  facts: [
+    ['Length', '3 hours of learning (3 CPD hours)'],
+    ['Delivery', 'Blended: online or in a classroom'],
+    ['Modules', '6 modules, 180 minutes in total'],
+    ['Learning outcomes', '6, each written as what you will be able to do, including responding to a disclosure and reporting through the right route'],
+    ['Assessment', '20 scenario questions drawn from a bank of 40, with an 80% pass mark'],
+    [
+      'Critical questions',
+      'Responding immediately to a disclosure, calling 999 and using the correct reporting route must all be answered correctly. Otherwise it is a fail, whatever the score.',
+    ],
+    ['Mapped to', 'Care Certificate Standard 10 and Skills for Care'],
+  ] as [string, string][],
+};
+
+/** What CPD accreditation is, and what it is not. */
+export const CPD_IS = [
+  'An independent review of a course by a CPD body, against that body’s own criteria.',
+  'A sign that the learning is planned, assessed and worth the CPD hours it states.',
+  'Useful evidence of training quality for employers and inspectors.',
+];
+export const CPD_IS_NOT = [
+  'A regulated qualification. It has no Ofqual or RQF status.',
+  'A replacement for the Care Certificate, an enhanced DBS check, references and the practical competency checks care homes audit.',
+  'A government licence. There are several CPD bodies, and each sets its own criteria and fees.',
 ];
 
 export const AUDIENCES: Criterion[] = [
   {
+    title: 'Carers we place',
+    text: 'Keep your mandatory training in date so you can be placed without delay. We check it before every placement.',
+  },
+  {
     title: 'New to care',
-    text: 'Cover the core topics employers expect before your first placement, from safeguarding to manual handling.',
+    text: 'Cover the core subjects care homes expect before your first placement, from safeguarding to infection control.',
   },
   {
-    title: 'Care assistants & support workers',
-    text: 'Keep your mandatory training in date, and add the specialist topics that open up better-paid roles.',
-  },
-  {
-    title: 'Senior carers & team leaders',
-    text: 'Build the knowledge behind medication, safeguarding and mental capacity decisions that seniors are trusted with.',
-  },
-  {
-    title: 'Nurses',
-    text: 'Add CPD hours towards your NMC revalidation, with certificates that record exactly what you completed.',
+    title: 'Care homes and providers',
+    text: 'See exactly what each carer we supply has completed. Training records are kept per worker and ready to audit.',
   },
 ];
 
-/** "Three steps to your CPD certificate". */
+/** "Three steps to your certificate". */
 export const STEPS: Criterion[] = [
   {
-    title: 'Apply and pay',
-    text: "Fill in the form below with the course or courses you want. We'll send a secure payment link within one business day — just share your proof of payment.",
+    title: 'Apply',
+    text: "Tell us which courses you need using the form below. We'll reply within one business day with dates, how it is delivered and the fee.",
   },
   {
-    title: 'Learn and pass',
-    text: 'Your login details land in your inbox. Study at your own pace, then pass the short knowledge check at the end of each course.',
+    title: 'Learn and be assessed',
+    text: 'Study the theory online or in a classroom. Practical skills are taught hands-on and checked in person. The assessment pass mark is 80%.',
   },
   {
-    title: 'Get your CPD certificate',
-    text: "We'll email your certificate with your CPD hours. Add it to your CPD record and share it with your employer.",
+    title: 'Certificate and worker file',
+    text: 'Your certificate shows your name, the course, the date, the CPD hours and the provider. Your results are recorded on your worker file.',
   },
 ];
 
@@ -116,31 +138,27 @@ export const FAQS: { q: string; a: string }[] = [
     a: 'CPD stands for Continuing Professional Development. It is the learning you do throughout your career to keep your skills and knowledge up to date, so the care you give stays safe and follows current good practice.',
   },
   {
-    q: 'What does "CPD accredited" mean?',
-    a: 'It means the course has been reviewed by an independent CPD body against its standards — clear learning outcomes, accurate content, the right amount of learning and a fair assessment — before it can carry the CPD mark. A course someone has made and checked themselves has not been through that review.',
+    q: 'What does "built to CPD criteria" mean?',
+    a: 'Each course is designed to meet what independent CPD bodies assess: clear learning outcomes, accurate and current content, timings that match the CPD hours, an assessment, qualified trainers and proper records. We are preparing our courses for independent CPD accreditation, and will show the accreditor and our provider number here once a course has been approved.',
   },
   {
-    q: 'What is a CPD point?',
-    a: 'One CPD point is usually one hour of active learning. Each course states its CPD hours, and your certificate records them.',
+    q: 'Is a CPD certificate a qualification?',
+    a: 'No. CPD accreditation is not a regulated qualification and has no Ofqual or RQF status. It helps show the quality of training, but it does not replace the Care Certificate, an enhanced DBS check, references or the practical competency checks care homes audit.',
   },
   {
-    q: 'Do care workers need CPD?',
-    a: 'Care providers must make sure their staff are trained and competent for the work they do (CQC Regulation 18: Staffing). Most employers ask for proof of mandatory training, and many ask for it to be refreshed every year. CPD certificates are how you show it.',
+    q: 'Which courses do I need before I can be placed?',
+    a: 'Care homes expect the mandatory core: health and safety, fire safety, moving and handling objects, infection prevention and control, adult safeguarding, child safeguarding, and learning disability and autism awareness. Depending on the role, we also need basic life support or first aid, assisting and moving people, food hygiene and medication administration. We check these are in date before we supply anyone.',
   },
   {
-    q: 'I am a nurse. Does this count towards revalidation?',
-    a: "The NMC asks for 35 hours of CPD over three years, including 20 hours of participatory learning (learning with other people). Our online courses count towards your CPD hours; study you do on your own usually counts towards the other 15 hours rather than the participatory 20. Check the NMC's revalidation guidance for your own record.",
+    q: 'Can I do the practical skills online?',
+    a: 'No. Assisting and moving people, basic life support and medication need hands-on training and an observed competency check. Online theory alone is not enough.',
   },
   {
-    q: 'Is a CPD certificate the same as a qualification?',
-    a: 'No. Qualifications such as the Level 2 or Level 3 Diploma in Adult Care are regulated qualifications that take months to complete. CPD courses are shorter, focused pieces of learning — the kind employers ask for as mandatory and specialist training.',
+    q: 'How often do I need to refresh my training?',
+    a: 'Most core subjects every three years, basic life support at least every year, and medication competency reviewed every year. Some care homes ask for annual refreshers. If they do, we follow the stricter requirement.',
   },
   {
-    q: 'Does my certificate expire?',
-    a: 'Your certificate records the date you completed the course and does not expire. Many employers ask you to refresh mandatory training every year, and some topics have their own refresh periods, so check what your employer needs.',
-  },
-  {
-    q: 'Can I train my whole team?',
-    a: 'Yes. Care providers can book courses for a whole team. Call or email us and we will put together the right courses and a price for your team.',
+    q: 'Can a care home see my training record?',
+    a: 'We keep your attendance, assessment results, certificates and the version of the materials you studied on your worker file, so a care home auditing the file can see exactly what you have completed.',
   },
 ];

@@ -2,7 +2,7 @@
 // When the API is reachable, the published vacancies from the staff dashboard replace this list
 // (see src/api.ts); this copy is the fallback and the starting data for `npm run seed` in backend/.
 
-export type RoleCategory = 'Care & Support' | 'Senior & Specialist' | 'Office & Management';
+export type RoleCategory = 'Care & Support' | 'Senior & Specialist' | 'Office & Management' | 'Cleaning';
 export type JobType = 'Full-time' | 'Part-time' | 'Live-in' | 'Nights' | 'Weekends' | 'Flexible';
 
 export interface Role {
@@ -110,6 +110,49 @@ const TEMPLATES: Record<string, (location: string) => Pick<Role, 'summary' | 'ab
     ],
     niceToHave: ['Experience supporting people living with dementia', 'Full UK driving licence', 'Level 2 or 3 Diploma in Health & Social Care'],
   }),
+  'Care Home Cleaner': (location) => ({
+    summary: `Keep a care home in ${location} clean, safe and welcoming for the people who live there.`,
+    about:
+      `A care home in ${location} needs a reliable Care Home Cleaner. ` +
+      'You’ll keep bedrooms, bathrooms, kitchens and communal areas spotless, so residents are comfortable and protected from infection.\n\n' +
+      'You’ll be placed through Smart Care, so the same consultant will support you from your first conversation to your hundredth shift.',
+    responsibilities: [
+      'Clean bedrooms, bathrooms, lounges, corridors and the kitchen to the home’s cleaning schedule',
+      'Follow infection prevention and control procedures, including colour-coded equipment and high-touch surfaces',
+      'Use cleaning products safely and store them securely',
+      'Deal with spillages and waste properly',
+      'Report any damage, hazard or concern to the senior on shift',
+      'Respect residents’ privacy, dignity and belongings',
+    ],
+    requirements: [
+      'Cleaning experience, ideally in a care home, hospital or similar setting',
+      ...CHECKS,
+      'Up-to-date training in infection prevention and control, health & safety, fire safety and moving and handling objects. We can help you get these in date',
+    ],
+    niceToHave: ['Experience cleaning in a care home or hospital', 'Food Hygiene certificate (for kitchen work)', 'Full UK driving licence'],
+  }),
+  'Domestic Cleaner': (location) => ({
+    summary: `Clean the homes of the people we support in ${location}, so they can stay comfortable and independent.`,
+    about:
+      `We’re looking for a trustworthy Domestic Cleaner for clients in ${location}. ` +
+      'Many of our clients are older or have a disability, so a kind, reliable visit makes a real difference to how safe and comfortable they feel at home.\n\n' +
+      'You’ll be placed through Smart Care, so the same consultant will support you from your first conversation to your hundredth shift.',
+    responsibilities: [
+      'Clean kitchens, bathrooms, bedrooms and living areas',
+      'Change bed linen and help with laundry when asked',
+      'Empty bins and keep floors clear and safe',
+      'Follow infection prevention and control practice, especially in the kitchen and bathroom',
+      'Respect each client’s home, belongings and routines',
+      'Tell the office straight away about any concern for a client’s safety or wellbeing',
+    ],
+    requirements: [
+      'Previous cleaning experience',
+      ...CHECKS,
+      'Up-to-date training in infection prevention and control and health & safety. We can help you get these in date',
+      'A reliable way to travel to clients’ homes',
+    ],
+    niceToHave: ['Experience supporting older people or people with disabilities', 'Full UK driving licence', 'Safeguarding Adults training'],
+  }),
 };
 
 const role = (
@@ -119,18 +162,19 @@ const role = (
   types: JobType[],
   hours: string,
   pay: string,
-  driver: Role['driver'] = 'Not required',
+  extra: Partial<Pick<Role, 'driver' | 'category' | 'experience'>> = {},
 ): Role => {
   const t = TEMPLATES[title](location);
+  const driver = extra.driver ?? 'Not required';
   return {
     slug,
     title,
-    category: 'Care & Support',
+    category: extra.category ?? 'Care & Support',
     location,
     types,
     pay,
     hours,
-    experience: 'Experienced',
+    experience: extra.experience ?? 'Experienced',
     driver,
     posted: '2026-12-01',
     closing: '2027-03-31',
@@ -145,16 +189,31 @@ export const ROLES: Role[] = [
   role('support-worker-hythe', 'Support Worker', 'Hythe', ['Full-time'], 'Full time only', '£13 per hour'),
   role('support-worker-gloucester', 'Support Worker', 'Gloucester', ['Full-time', 'Part-time'], 'Full time or Part time', '£13 per hour'),
   role('nursery-nurse-sheffield', 'Nursery Nurse', 'Sheffield', ['Full-time', 'Part-time'], 'Full time or Part time', '£14 per hour'),
-  role('support-worker-nottingham', 'Support Worker', 'Nottingham NG17', ['Full-time', 'Part-time'], 'Full time or Part time', '£13 per hour', 'Required'),
+  role('support-worker-nottingham', 'Support Worker', 'Nottingham NG17', ['Full-time', 'Part-time'], 'Full time or Part time', '£13 per hour', { driver: 'Required' }),
   role('live-in-carer-cambridgeshire', 'Live in Carer', 'Cambridgeshire', ['Live-in'], 'Live in', '£1100 per week'),
-  role('support-worker-tonbridge', 'Support Worker', 'Tonbridge', ['Full-time', 'Part-time'], 'Full time or Part time', '£13 per hour', 'Required'),
+  role('support-worker-tonbridge', 'Support Worker', 'Tonbridge', ['Full-time', 'Part-time'], 'Full time or Part time', '£13 per hour', { driver: 'Required' }),
   role('support-worker-preston', 'Support Worker', 'Preston', ['Full-time', 'Part-time'], 'Full time or Part time', '£13 per hour'),
   role('support-worker-blackburn', 'Support Worker', 'Blackburn', ['Full-time', 'Part-time'], 'Full time or Part time', '£13 per hour'),
+  role('care-home-cleaner-harrow', 'Care Home Cleaner', 'Harrow', ['Full-time', 'Part-time'], 'Full time or Part time', '£12.75 per hour', {
+    category: 'Cleaning',
+    experience: 'Some experience',
+  }),
+  role('domestic-cleaner-preston', 'Domestic Cleaner', 'Preston', ['Part-time', 'Flexible'], 'Part time or flexible hours', '£12.75 per hour', {
+    category: 'Cleaning',
+    experience: 'Some experience',
+  }),
 ];
+
+/** The order of the job areas on the Jobs page. */
+export const CATEGORY_ORDER: RoleCategory[] = ['Care & Support', 'Senior & Specialist', 'Office & Management', 'Cleaning'];
 
 /** Readable date, e.g. "1 Dec 2026". */
 export const fmtJobDate = (iso: string) =>
   iso ? new Date(`${iso.slice(0, 10)}T12:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
 
 /** Short labels shown as tags on a job. */
-export const jobTags = (r: Role) => [...r.types, ...(r.driver === 'Required' ? ['Driver needed'] : r.driver === 'Preferred' ? ['Driver preferred'] : [])];
+export const jobTags = (r: Role) => [
+  ...(r.category === 'Cleaning' ? ['Cleaning'] : []),
+  ...r.types,
+  ...(r.driver === 'Required' ? ['Driver needed'] : r.driver === 'Preferred' ? ['Driver preferred'] : []),
+];
