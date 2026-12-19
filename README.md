@@ -11,7 +11,7 @@ Start the API first (see [backend/README.md](backend/README.md)), then:
 ```powershell
 npm install
 npm run dev        # http://localhost:5180  (/api is forwarded to http://localhost:4000)
-npm run build      # production build in dist/ (set VITE_API_URL to the API address)
+npm run build      # production build in dist/ (.env.production points it at the live API on the VPS)
 npm run typecheck
 ```
 
@@ -28,7 +28,8 @@ Fonts: Raleway and Source Sans 3 from Google Fonts (`index.html`).
 | Path | Page |
 | --- | --- |
 | `/` | Home: video hero, who we are, stats, WhatsApp channel, areas, roles we cover, "Tell us who you are" |
-| `/professional-development` | Online courses, pricing, how it works, training application form |
+| `/professional-development` | Training: mandatory core and role-based courses, our first course, the ten CPD criteria, what CPD accreditation is, FAQs, training application form |
+| `/cleaning-services` | Cleaning for care settings: where we clean, what is included, how our cleaners are checked, enquiry form, link to cleaning jobs |
 | `/contact-us` | Contact numbers, WhatsApp, message form, address and hours |
 | `/how-to-apply` | What we expect, requirements, application form with CV |
 | `/jobs` | Job openings with search and filters (location, type of work), and the "Join Our Team" form with CV |
@@ -46,11 +47,15 @@ in **Messages** in the staff dashboard, where staff can also download the CV.
 ## Content
 
 - Company details, links and images: `src/data/site.ts`
-- Jobs: `src/data/roles.ts` (or **Vacancies** in the staff dashboard, once the API is running)
+- Jobs: `src/data/roles.ts` (or **Vacancies** in the staff dashboard, once the API is running). Categories are
+  Care & Support, Senior & Specialist, Office & Management and Cleaning; `/jobs?area=Cleaning` shows only cleaning jobs.
 - Home page video: **Super admin → Website settings** in the staff dashboard (upload an MP4/WebM up to 100 MB, or paste a
   YouTube or Vimeo link). Without one, the default Vimeo film plays.
 - Logo: `public/logo-on-dark.svg` (header) and `public/favicon.svg`
-- Courses: `src/data/courses.ts`
+- Courses: `src/data/courses.ts`. The CPD criteria, our first course and the FAQs: `src/data/cpd.ts`.
+- CPD wording: the site says "Built to CPD criteria. Accreditation to follow" until the courses are really accredited.
+  Then set `accredited: true` and fill in `body` and `providerNumber` in `COMPANY.cpd` (`src/data/site.ts`): the page switches
+  to "CPD accredited" by itself. Never turn it on before an accreditor has approved a course.
 
 ## Before going live
 
@@ -59,4 +64,20 @@ in **Messages** in the staff dashboard, where staff can also download the CV.
 - The testimonials on Our Clients are placeholders copied from the old site. Replace them with real ones.
 - The Terms and Conditions page is a placeholder (the old site's page was empty). Add the real terms.
 - The job descriptions (duties, requirements, nice to have) in `src/data/roles.ts` are written as starting text: check
-  and edit them in the dashboard.
+  and edit them in the dashboard. The two cleaning jobs (Harrow and Preston, £12.75 per hour) and the text of the Cleaning
+  Services page are drafts: confirm the services, areas and pay with the business.
+- Course fees are not on the site (the old per-course prices belonged to the sample site). Add them once they are known.
+
+## Deploying (live site)
+
+- **Website:** Vercel builds every push to `main` (`vercel.json` sends every page to `index.html`). It reads
+  `.env.production`, so the live site calls the API at `https://srv2246269.hstgr.cloud/api`.
+- **API and database:** the VPS `srv2246269.hstgr.cloud` runs the NestJS API under PM2 (`carers-api`, port 4000) behind nginx
+  with HTTPS, and PostgreSQL 16 (database `carers`). The code is in `/var/www/carers`, settings in `backend/.env` (never in git).
+  The API only accepts browsers from the addresses in `CORS_ORIGINS` there, so a new website address must be added.
+- **Update the server after a push:** `ssh root@187.7.18.4 "bash /var/www/carers/deploy/update.sh"`. It backs up first, pulls,
+  rebuilds, applies new migrations and restarts the API. The same server also serves a copy of the website.
+- **Backups:** every night at 03:30 (`/etc/cron.d/carers-backup`) the database and uploads (CVs, home video) are saved to
+  `/root/backups/daily` and kept for 14 days. They hold applicants' personal data, so keep that folder private.
+- **Not set up yet:** email. With no `SMTP_*` values in `backend/.env` the API only logs notifications, so new applications
+  appear in the staff dashboard but nobody is emailed.
