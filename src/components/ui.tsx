@@ -26,6 +26,7 @@ export function Split({
   imageSide = 'right',
   tone = 'paper',
   className = '',
+  eager = false,
   children,
 }: {
   image: string;
@@ -33,13 +34,15 @@ export function Split({
   imageSide?: 'left' | 'right';
   tone?: Tone;
   className?: string;
+  /** Load the photo straight away (use it for a photo at the top of the page). */
+  eager?: boolean;
   children: ReactNode;
 }) {
   return (
     <section className={`split split--image-${imageSide} section--${tone} ${className}`}>
       <div className="split__text">{children}</div>
       <div className="split__media">
-        <img src={img(image, 1400)} alt={alt} loading="lazy" />
+        <img src={img(image, 1400)} alt={alt} loading={eager ? 'eager' : 'lazy'} />
       </div>
     </section>
   );

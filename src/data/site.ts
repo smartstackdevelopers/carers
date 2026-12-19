@@ -74,7 +74,8 @@ const GD = 'https://img1.wsimg.com/isteam';
 const SITE_IMG = `${GD}/ip/83856e2e-c8cc-461b-95d7-1b0679c96029`;
 
 /** Resized photo URL. */
-export const img = (url: string, width: number) => `${url}/:/rs=w:${width}`;
+/** The old site's host resizes on request; photos kept in this project's public/ folder (paths starting with /) are used as they are. */
+export const img = (url: string, width: number) => (url.startsWith('/') ? url : `${url}/:/rs=w:${width}`);
 
 export const IMAGES = {
   homeVideo: 'https://player.vimeo.com/video/1085618966?h=9f327e4ed9&background=1&autoplay=1&loop=1&muted=1&dnt=1',

@@ -1285,6 +1285,24 @@ main:focus {
 .criteria-group__head p {
   margin: 0;
 }
+/* A photo beside a group heading (Added for your role) */
+.group-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+  margin-bottom: 32px;
+}
+.group-split .criteria-group__head {
+  margin: 0;
+}
+.group-split__photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 4px;
+}
 
 .cpd-cards {
   display: grid;
@@ -1387,35 +1405,68 @@ main:focus {
   justify-content: center;
   gap: 16px;
 }
-.svc-hero {
-  text-align: center;
-  padding-block: clamp(72px, 9vw, 120px);
+/* Top of the page: text on navy, photo on the right (the Split component). */
+.svc-hero .split__text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: clamp(56px, 8vw, 110px);
+}
+.svc-hero .split__media {
+  min-height: clamp(360px, 42vw, 560px);
 }
 .svc-hero .h1 {
   color: #fff;
-  max-width: 900px;
-  margin: 0 auto 24px;
+  max-width: 620px;
+  margin: 0 0 24px;
 }
 .svc-hero .lead {
-  max-width: 760px;
-  margin: 0 auto 40px;
+  max-width: 560px;
+  margin: 0 0 36px;
 }
 .svc-hero__tag {
   color: var(--mist);
   margin-bottom: 16px;
+  text-align: left;
 }
 .svc-hero__actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 16px;
 }
+
+/* Cards with a photo on top (Where we clean) */
+.photo-card {
+  padding: 0;
+  overflow: hidden;
+}
+.photo-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+.photo-card__body {
+  padding: 24px 24px 28px;
+}
+
 .svc-trust {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: clamp(32px, 5vw, 72px);
-  max-width: 900px;
+  align-items: center;
+  max-width: 1080px;
   margin-inline: auto;
+}
+.svc-trust__photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 4px;
+}
+.svc-trust__lists > div + div {
+  margin-top: 32px;
 }
 .svc-trust .sub {
   margin-bottom: 16px;
@@ -1427,6 +1478,14 @@ main:focus {
   grid-template-columns: 1fr 1.2fr;
   gap: clamp(32px, 5vw, 72px);
   align-items: start;
+}
+.flagship__photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  margin-bottom: 28px;
+  border-radius: 4px;
 }
 .flagship__tag {
   text-align: left;
@@ -1552,6 +1611,7 @@ main:focus {
 @media (max-width: 900px) {
   .cpd-proof,
   .flagship,
+  .group-split,
   .svc-trust {
     grid-template-columns: 1fr;
   }
@@ -2105,6 +2165,11 @@ main:focus {
   }
   .split__media {
     min-height: 320px;
+  }
+  /* On a phone the photo comes first, then the heading. */
+  .svc-hero .split__media {
+    order: -1;
+    min-height: 260px;
   }
   .grid--3,
   .areas,

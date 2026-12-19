@@ -88,9 +88,17 @@ export default function ProfessionalDevelopment() {
           <CourseCards courses={CORE_COURSES} />
         </div>
         <div className="criteria-group">
-          <div className="criteria-group__head">
-            <h3>Added for your role</h3>
-            <p>Assisting and moving people, basic life support and medication need hands-on training and an observed competency check. Online theory alone is not enough.</p>
+          <div className="group-split">
+            <img
+              className="group-split__photo"
+              src="/photos/training-hands-on.jpg"
+              alt="Two women practising CPR on training mannequins in a workshop"
+              loading="lazy"
+            />
+            <div className="criteria-group__head">
+              <h3>Added for your role</h3>
+              <p>Assisting and moving people, basic life support and medication need hands-on training and an observed competency check. Online theory alone is not enough.</p>
+            </div>
           </div>
           <CourseCards courses={ROLE_COURSES} />
         </div>
@@ -99,6 +107,12 @@ export default function ProfessionalDevelopment() {
       <Section>
         <div className="flagship">
           <div>
+            <img
+              className="flagship__photo"
+              src="/photos/training-safeguarding.jpg"
+              alt="A carer listening closely to an older woman as they talk"
+              loading="lazy"
+            />
             <p className="eyebrow-title flagship__tag">Our first course</p>
             <h2 className="section-title section-title--left cpd-title">{FLAGSHIP.title}</h2>
             <p>{FLAGSHIP.intro}</p>

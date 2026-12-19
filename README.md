@@ -61,6 +61,9 @@ in **Messages** in the staff dashboard, where staff can also download the CV.
 
 - Images are loaded from the old site's host (img1.wsimg.com). The `getty` and `stock` photos are licensed to GoDaddy
   sites only: replace them with your own photos and put them in `public/`.
+- The photos on the Cleaning Services and Training pages are free Pexels stock photos kept in `public/photos/` (who took
+  each one is in `public/photos/CREDITS.md`). They show models, not your staff: swap in your own by saving a new file with
+  the same name.
 - The testimonials on Our Clients are placeholders copied from the old site. Replace them with real ones.
 - The Terms and Conditions page is a placeholder (the old site's page was empty). Add the real terms.
 - The job descriptions (duties, requirements, nice to have) in `src/data/roles.ts` are written as starting text: check

@@ -1,14 +1,33 @@
 import { Link } from 'react-router-dom';
 import { ContactForm, EMAIL, MESSAGE, NAME, PHONE } from '../components/ContactForm';
 import { Icon } from '../components/Icon';
-import { Button, Section, usePageTitle } from '../components/ui';
+import { Button, Section, Split, usePageTitle } from '../components/ui';
 import { ROLES } from '../data/roles';
 import { COMPANY } from '../data/site';
 
+// Photos are in public/photos (credits in public/photos/CREDITS.md). `position` is where the photo is cropped to fit the card.
 const SETTINGS = [
-  ['Care homes', 'Daily cleaning and deep cleans for residential and nursing homes, built around your routines and your infection control procedures.'],
-  ['Supported living and day services', 'Reliable cleaning for shared houses, flats and day centres, so the people who live and spend time there are in a safe, pleasant place.'],
-  ['Private homes', 'Domestic cleaning for people we support, so they can stay comfortable and independent at home.'],
+  {
+    title: 'Care homes',
+    text: 'Daily cleaning and deep cleans for residential and nursing homes, built around your routines and your infection control procedures.',
+    photo: '/photos/cleaning-care-home.jpg',
+    alt: 'A cleaner in an orange apron with a bucket in a bright room',
+    position: '50% 40%',
+  },
+  {
+    title: 'Supported living and day services',
+    text: 'Reliable cleaning for shared houses, flats and day centres, so the people who live and spend time there are in a safe, pleasant place.',
+    photo: '/photos/cleaning-supported-living.jpg',
+    alt: 'A smiling cleaner wearing rubber gloves and holding a cloth by a window',
+    position: '50% 35%',
+  },
+  {
+    title: 'Private homes',
+    text: 'Domestic cleaning for people we support, so they can stay comfortable and independent at home.',
+    photo: '/photos/cleaning-homes.jpg',
+    alt: 'A cleaner mopping the floor of a living room',
+    position: '50% 80%',
+  },
 ];
 
 const INCLUDED = [
@@ -47,7 +66,14 @@ export default function CleaningServices() {
 
   return (
     <>
-      <Section tone="navy" className="svc-hero">
+      <Split
+        image="/photos/cleaning-hero.jpg"
+        alt="Two cleaners making a bed together in a bright bedroom"
+        imageSide="right"
+        tone="navy"
+        className="svc-hero"
+        eager
+      >
         <p className="eyebrow-title svc-hero__tag">CLEANING SERVICES</p>
         <h1 className="h1">Cleaning that keeps care settings safe.</h1>
         <p className="lead">
@@ -62,15 +88,18 @@ export default function CleaningServices() {
             Cleaning jobs
           </Button>
         </div>
-      </Section>
+      </Split>
 
       <Section>
         <h2 className="section-title">Where we clean.</h2>
-        <ul className="cpd-cards cpd-cards--3">
-          {SETTINGS.map(([title, text]) => (
-            <li key={title} className="criterion">
-              <h4>{title}</h4>
-              <p>{text}</p>
+        <ul className="cpd-cards cpd-cards--3 photo-cards">
+          {SETTINGS.map((s) => (
+            <li key={s.title} className="criterion photo-card">
+              <img src={s.photo} alt={s.alt} loading="lazy" style={{ objectPosition: s.position }} />
+              <div className="photo-card__body">
+                <h4>{s.title}</h4>
+                <p>{s.text}</p>
+              </div>
             </li>
           ))}
         </ul>
@@ -94,24 +123,32 @@ export default function CleaningServices() {
       <Section>
         <h2 className="section-title">Cleaning staff you can trust.</h2>
         <div className="svc-trust">
-          <div>
-            <h3 className="sub sub--sm">Checked before they start</h3>
-            <ul className="cpd-list cpd-list--yes">
-              {CHECKS.map((c) => (
-                <li key={c}>{c}</li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h3 className="sub sub--sm">Trained for care settings</h3>
-            <ul className="cpd-list cpd-list--yes">
-              {TRAINING.map((t) => (
-                <li key={t}>{t}</li>
-              ))}
-            </ul>
-            <p className="small">
-              We check training is in date before we supply anyone. See our <Link to="/professional-development">mandatory training</Link>.
-            </p>
+          <img
+            className="svc-trust__photo"
+            src="/photos/cleaning-team.jpg"
+            alt="A team of three cleaners in orange overalls with their cleaning equipment"
+            loading="lazy"
+          />
+          <div className="svc-trust__lists">
+            <div>
+              <h3 className="sub sub--sm">Checked before they start</h3>
+              <ul className="cpd-list cpd-list--yes">
+                {CHECKS.map((c) => (
+                  <li key={c}>{c}</li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3 className="sub sub--sm">Trained for care settings</h3>
+              <ul className="cpd-list cpd-list--yes">
+                {TRAINING.map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ul>
+              <p className="small">
+                We check training is in date before we supply anyone. See our <Link to="/professional-development">mandatory training</Link>.
+              </p>
+            </div>
           </div>
         </div>
       </Section>
